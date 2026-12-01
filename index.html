@@ -5234,7 +5234,12 @@ kid();
 #vload:not(.kid) .vlc{background:linear-gradient(180deg,#ffffff,#fbf8ef)!important;border:1.5px solid #e2c77d!important;border-radius:26px!important;box-shadow:0 24px 50px rgba(14,50,42,.28)!important}
 #vload:not(.kid) .vlring{border-color:#e9dfc2!important;border-top-color:#2E6B5E!important}
 /* ===== স্বাগত উইন্ডো ===== */
-#onb .onbbox{border-radius:28px!important;border:0!important;box-shadow:0 30px 70px rgba(10,40,32,.35)!important;overflow:hidden;padding-top:0!important}
+#onb .onbbox{border-radius:28px!important;border:0!important;box-shadow:0 30px 70px rgba(10,40,32,.35)!important;padding-top:0!important}
+/* iPhone/ছোট পর্দা: উইন্ডোর ভেতরে স্ক্রল, পেছনের পাতা নয় */
+.modal{overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.modal .box,#onb .onbbox{max-height:85vh!important;max-height:calc(100dvh - 28px)!important;overflow-y:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}
+html.v23lock,html.v23lock body{overflow:hidden!important}
+@media (max-height:720px){#onb .lg2{width:52px!important;height:52px!important;font-size:19px!important;margin-bottom:4px!important}#onb .onbbox h3{margin:6px 0!important;font-size:18px!important}#onb .onbo{padding-top:9px!important;padding-bottom:9px!important}}
 #onb .onbbox .onbdots{margin-top:14px}
 #onb .onbhi{background:linear-gradient(180deg,#f4faf7,#fff);margin:0 -4px 6px;padding:10px 8px 6px;border-radius:20px}
 #onb .lg2{width:68px!important;height:68px!important;border-radius:22px!important;background:linear-gradient(140deg,#1f5f50,#2E6B5E)!important;border:2.5px solid #e2c77d!important;color:#f2db9f!important;font-family:"Amiri","VLAr",serif!important;font-size:24px!important;font-weight:700;box-shadow:0 10px 22px rgba(20,60,50,.3)!important;display:grid!important;place-items:center;margin:0 auto 8px!important}
@@ -5266,6 +5271,10 @@ if(L){var c=L.querySelector(".vlc");if(c&&!c.querySelector(".vlkid")){var kd=doc
  kd.innerHTML='<div class="kt"><div class="ow">🦉</div><div class="ls"><b>أ</b><b>ب</b><b>ت</b><b>ث</b></div></div><div class="kb"><h4>ছবি দেখে আরবি শিখি</h4><p>চলো, খেলতে খেলতে শিখি! একটু অপেক্ষা করো।</p><div class="rb"><i></i></div></div>';c.appendChild(kd)}
  var o=window.loaderShow;if(o)window.loaderShow=function(msg,inst){L.classList.toggle("kid",/ছবি দেখে/.test(msg||""));return o.apply(this,arguments)};
  var h=window.loaderHide;if(h)window.loaderHide=function(){var r=h.apply(this,arguments);if(!L.classList.contains("on"))setTimeout(function(){if(!L.classList.contains("on"))L.classList.remove("kid")},300);return r}}
+
+/* কোনো উইন্ডো খোলা থাকলে পেছনের পাতা স্থির */
+(function(){var H=document.documentElement;function chk(){var open=[].some.call(document.querySelectorAll(".modal"),function(m){return !m.hidden&&getComputedStyle(m).display!=="none"});H.classList.toggle("v23lock",open)}
+new MutationObserver(function(){clearTimeout(chk.t);chk.t=setTimeout(chk,30)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden","class","style"],childList:true});chk()})();
 /* ---------- স্বাগত উইন্ডোর লোগো ---------- */
 var fixLg=function(){document.querySelectorAll("#onb .lg2").forEach(function(e){if(e.textContent.trim()==="ف")e.textContent="فِعْل"})};
 new MutationObserver(fixLg).observe(document.body,{childList:true,subtree:true});fixLg();
