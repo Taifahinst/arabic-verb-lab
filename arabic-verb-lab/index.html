@@ -3812,7 +3812,7 @@ function teachSetup(){
   document.querySelectorAll(".tmR").forEach(b=>b.onclick=()=>{nR=+b.dataset.n;document.querySelectorAll(".tmR").forEach(x=>x.classList.toggle("on",x===b))});
   document.querySelectorAll(".tmQ").forEach(b=>b.onclick=()=>b.classList.toggle("on"));
   $("tmGo").onclick=()=>{const sc=$("tmScope").value;const qs=[...document.querySelectorAll(".tmQ.on")].map(b=>b.dataset.k);
-    const L=VERBS.map((v,i)=>i).filter(i=>sc==="99"||sc==="m"&&MUJ.includes(VERBS[i].b)||sc==="z"&&!MUJ.includes(VERBS[i].b)||+sc===VERBS[i].b);
+    const L=VERBS.map((v,i)=>i).filter(i=>sc==="99"||sc==="c"&&CB.has(VERBS[i].b)||sc==="m"&&MUJ.includes(VERBS[i].b)||sc==="z"&&!MUJ.includes(VERBS[i].b)||+sc===VERBS[i].b);
     TM={teams:[...document.querySelectorAll(".tmN")].map((e,i)=>({n:e.value||"দল "+(i+1),s:0,c:TCOL[i]})),cur:0,q:0,total:nT*nR,L,qs:qs.length?qs:["mean","babq"],timer:$("tmTimer").checked};
     $("gmodal").hidden=true;sfx("start");tmNext()};
 }
@@ -5318,5 +5318,194 @@ new MutationObserver(fixLg).observe(document.body,{childList:true,subtree:true})
 .wsRef .wsT td{padding:4px 6px}.wsRef .wsT td.ar{font-size:1.05em}
 @media print{.wsRef h4{break-after:avoid}.wsRef table{break-inside:auto}.wsRef tr{break-inside:avoid}}
 </style>
+<style id="v26">
+.cbHome{display:flex;align-items:center;gap:12px;width:100%;text-align:start;border:0;cursor:pointer;margin:10px 0 4px;padding:14px 16px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#1f4d43 0%,#2E6B5E 55%,#3F6E94 100%);box-shadow:0 10px 26px rgba(31,77,67,.28);position:relative;overflow:hidden;font:inherit}
+.cbHome:before{content:"";position:absolute;inset:auto -30px -40px auto;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(200,162,74,.45),transparent 70%)}
+.cbHome .ic{flex:0 0 46px;height:46px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:24px}
+.cbHome .tx{flex:1;min-width:0}.cbHome b{display:block;font-size:16px}.cbHome small{display:block;opacity:.88;font-size:12.5px;line-height:1.45;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cbHome .go{flex:0 0 auto;background:#C8A24A;color:#1b1b1b;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px}
+#babs .hpg[data-pg="babs"] .cbHome{grid-column:1/-1}
+.cbSum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;padding:10px 12px;border-radius:14px;background:#EAF4F0;border:1px solid #cfe3da}
+.cbSum .nm{flex:1;min-width:140px;font-size:13.5px;line-height:1.5}.cbSum .nm b{color:#1f4d43}
+.cbSum button{border:0;border-radius:999px;padding:7px 14px;background:#2E6B5E;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+body.dark .cbSum{background:#1f2d29;border-color:#2e4a42}body.dark .cbSum .nm b{color:#9fd3c2}
+#cbSheet{position:fixed;inset:0;z-index:99990;background:rgba(10,25,22,.55);backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center}
+#cbSheet[hidden]{display:none}
+#cbSheet .sh{width:min(720px,100%);max-height:92dvh;display:flex;flex-direction:column;background:var(--card,#fff);color:var(--ink,#1b1b1b);border-radius:24px 24px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);animation:cbUp .28s ease}
+@keyframes cbUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#cbSheet .hd{padding:10px 18px 12px;background:linear-gradient(135deg,#1f4d43,#2E6B5E);color:#fff;border-radius:24px 24px 0 0;position:relative}
+#cbSheet .hd:before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:rgba(255,255,255,.45);margin:0 auto 10px}
+#cbSheet .hd h3{margin:0;font-size:18px}#cbSheet .hd p{margin:3px 0 0;font-size:12.5px;opacity:.9}
+#cbSheet .x{position:absolute;top:14px;inset-inline-end:14px;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;cursor:pointer}
+#cbSheet .bd{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 14px 6px;flex:1}
+#cbSheet .pre{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:4px}
+#cbSheet .pre button{flex:0 0 auto;border:1.5px solid #cfe3da;background:#fff;color:#1f4d43;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+body.dark #cbSheet .pre button{background:#1c2925;color:#cfe;border-color:#2e4a42}
+#cbSheet .grp{margin:10px 0 4px;display:flex;align-items:center;gap:8px}
+#cbSheet .grp h4{margin:0;font-size:14.5px;flex:1}#cbSheet .grp h4 small{font-weight:400;opacity:.7}
+#cbSheet .grp button{border:0;background:#E4EEF7;color:#24507a;border-radius:999px;padding:5px 11px;font:inherit;font-size:12.5px;cursor:pointer}
+#cbSheet .gl{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+#cbSheet .bt{position:relative;text-align:start;border:2px solid var(--line,#e2e6e8);background:var(--card,#fff);color:inherit;border-radius:16px;padding:9px 10px 8px;cursor:pointer;font:inherit;transition:transform .12s,border-color .12s,box-shadow .12s}
+#cbSheet .bt:active{transform:scale(.97)}
+#cbSheet .bt .ar{display:block;direction:rtl;text-align:right;font-size:19px;line-height:1.6;color:var(--c);padding-left:24px}
+#cbSheet .bt .nm{display:block;font-weight:700;font-size:13px}#cbSheet .bt .ct{display:block;font-size:11.5px;opacity:.75}
+#cbSheet .bt .pb{display:block;height:4px;border-radius:4px;background:#0001;margin-top:5px;overflow:hidden}#cbSheet .bt .pb i{display:block;height:100%;background:var(--c)}
+#cbSheet .bt .ck{position:absolute;top:9px;left:8px;width:22px;height:22px;border-radius:50%;border:2px solid #c9d1d6;display:grid;place-items:center;font-size:13px;color:#fff}
+#cbSheet .bt.on{border-color:var(--c);box-shadow:0 4px 14px rgba(0,0,0,.08);background:linear-gradient(135deg,var(--cl,#EAF4F0),var(--card,#fff))}
+#cbSheet .bt.on .ck{background:var(--c);border-color:var(--c)}
+body.dark #cbSheet .bt.on{background:#1f2d29}
+#cbSheet .ft{border-top:1px solid var(--line,#e2e6e8);padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:var(--card,#fff)}
+#cbSheet .tot{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;margin-bottom:8px}
+#cbSheet .tot b{font-size:15px;color:#2E6B5E}body.dark #cbSheet .tot b{color:#9fd3c2}
+#cbSheet .acts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#cbSheet .acts button{border:0;border-radius:14px;padding:8px 4px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;background:#EAF4F0;color:#1f4d43;display:flex;flex-direction:column;align-items:center;gap:2px}
+#cbSheet .acts button i{font-style:normal;font-size:20px}
+#cbSheet .acts button.pri{background:linear-gradient(135deg,#2E6B5E,#3F6E94);color:#fff}
+#cbSheet .acts button:disabled{opacity:.45}
+body.dark #cbSheet .acts button{background:#1f2d29;color:#cfe}
+html.cbLock,html.cbLock body{overflow:hidden}
+/* flashcards */
+#fcOv{position:fixed;inset:0;z-index:99995;background:linear-gradient(160deg,#10302a,#1f4d43 55%,#24507a);color:#fff;display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) 16px calc(14px + env(safe-area-inset-bottom))}
+#fcOv[hidden]{display:none}
+#fcOv .top{display:flex;align-items:center;gap:10px}#fcOv .top b{flex:1;font-size:15px}
+#fcOv .top button{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;padding:7px 12px;font:inherit;cursor:pointer}
+#fcOv .bar{height:6px;border-radius:6px;background:rgba(255,255,255,.18);margin:10px 0 4px;overflow:hidden}#fcOv .bar i{display:block;height:100%;background:#C8A24A;transition:width .3s}
+#fcOv .cnt{font-size:12.5px;opacity:.85;display:flex;justify-content:space-between}
+#fcOv .stage{flex:1;display:grid;place-items:center;perspective:1200px;min-height:0}
+#fcOv .card{width:min(460px,100%);height:min(340px,52dvh);position:relative;transform-style:preserve-3d;transition:transform .5s;cursor:pointer}
+#fcOv .card.fl{transform:rotateY(180deg)}
+#fcOv .face{position:absolute;inset:0;overflow:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;background:#fff;color:#1b1b1b;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;box-shadow:0 18px 44px rgba(0,0,0,.35);border-top:7px solid var(--c,#2E6B5E)}
+#fcOv .back{transform:rotateY(180deg);background:#FBF6E9;border-top-color:#C8A24A}
+#fcOv .face .big{font-family:var(--arf,'Amiri',serif);font-size:clamp(34px,9vw,52px);line-height:1.7;direction:rtl}
+#fcOv .face .bn{font-size:clamp(22px,6vw,30px);font-weight:800;line-height:1.4}
+#fcOv .face .sub{font-size:13px;opacity:.7;margin-top:6px}
+#fcOv .face .ms{font-size:22px;margin-top:6px;direction:rtl}
+#fcOv .face .hint{position:absolute;bottom:12px;font-size:12px;opacity:.55}
+#fcOv .face .tag{position:absolute;top:12px;inset-inline-start:14px;font-size:12px;background:var(--cl,#EAF4F0);color:var(--c,#2E6B5E);border-radius:999px;padding:3px 10px;font-weight:700}
+#fcOv .btns{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;width:min(460px,100%);margin:0 auto}
+#fcOv .btns button{border:0;border-radius:18px;padding:13px 8px;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+#fcOv .again{background:#fde8e3;color:#9b2f1f}#fcOv .know{background:#d9f2e6;color:#1f5a44}#fcOv .say{background:rgba(255,255,255,.18);color:#fff;width:54px;height:54px;border-radius:50%!important;font-size:22px!important;padding:0!important}
+#fcOv .dir{display:flex;gap:6px;justify-content:center;margin:6px 0 0}
+#fcOv .dir button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer}
+#fcOv .dir button.on{background:#fff;color:#1f4d43}
+#fcOv .end{width:min(460px,100%);background:#fff;color:#1b1b1b;border-radius:26px;padding:22px;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.35)}
+#fcOv .end .ar{font-size:28px;color:#2E6B5E}#fcOv .end .st{display:flex;justify-content:center;gap:12px;margin:12px 0}
+#fcOv .end .st div{background:#EAF4F0;border-radius:14px;padding:8px 14px}#fcOv .end .st div b{display:block;font-size:22px}
+#fcOv .end button{border:0;border-radius:14px;padding:11px 16px;margin:4px;font:inherit;font-weight:700;cursor:pointer;background:#2E6B5E;color:#fff}
+#fcOv .end button.gh{background:#EAF4F0;color:#1f4d43}
+.training-grid .qtile[data-fc]{background:linear-gradient(135deg,#FBF6E9,#fff)}
+body.dark .training-grid .qtile[data-fc]{background:linear-gradient(135deg,#3a3220,#1c2925)}
+</style>
+<script id="v26">
+(function(){
+const GR=[["মুজাররাদ (মূল বাব)","🌱",MUJ],["মাযীদ ফীহ (বর্ধিত বাব)","🌿",MAZ],["রুবাঈ","🌳",RUB]];
+const bnm=b=>BABS[b].bn.replace("বাবে ","");
+function cbTxt(){const n=cbSel().length;return n?`<b>${cbNames()}</b><br><small>${BNd(n)}টি বাব · ${BNd(cbCount())}টি ফে'ল</small>`:`<b>এখনো কোনো বাব বাছাই হয়নি</b><br><small>যে বাবগুলো পড়েছেন সেগুলো বেছে নিন</small>`}
+window.cbSumHTML=function(){return `<div class="cbSum"><span class="nm">${cbTxt()}</span><button type="button" data-cbopen="1">${cbSel().length?"✏️ বদলান":"➕ বাছাই করুন"}</button></div>`};
+function homeCard(){const n=cbSel().length;return `<button type="button" class="cbHome" data-cbopen="1"><span class="ic">📚</span><span class="tx"><b>আমার বাব${n?` · ${BNd(n)}টি`:""}</b><small>${n?cbNames()+" — "+BNd(cbCount())+"টি ফে'ল":"নিজের পছন্দমতো একাধিক বাব বেছে শিখুন, খেলুন ও প্রিন্ট করুন"}</small></span><span class="go">${n?"শুরু ›":"বাছাই ›"}</span></button>`}
+window.cbRefresh=function(){
+  document.querySelectorAll(".cbSum").forEach(e=>e.outerHTML=cbSumHTML());
+  document.querySelectorAll(".cbHome").forEach(e=>e.outerHTML=homeCard());
+  document.querySelectorAll(".cbBox").forEach(bx=>{bx.querySelectorAll(".cbB").forEach(c=>c.classList.toggle("on",CB.has(+c.dataset.cb)));const i=bx.querySelector(".cbN");if(i)i.textContent=cbInfo()});
+  const sh=$("cbSheet");if(sh&&!sh.hidden)drawSheet();
+};
+// ---------- premium sheet ----------
+function prog(b){const L=VERBS.filter(v=>v.b===b);const s=VERBS.reduce((a,v,i)=>a+(v.b===b&&S.seen[i]?1:0),0);return L.length?Math.round(s/L.length*100):0}
+function drawSheet(){
+  const sh=$("cbSheet"),av=cbAvail(),bd=sh.querySelector(".bd"),y=bd?bd.scrollTop:0;
+  const weak=[...new Set(Object.keys(S.miss||{}).map(Number).filter(i=>VERBS[i]).map(i=>VERBS[i].b))].filter(b=>av.includes(b));
+  const done=av.filter(b=>prog(b)>0);
+  const grp=GR.map(([t,ic,G])=>{const bs=G.filter(b=>av.includes(b));if(!bs.length)return "";const all=bs.every(b=>CB.has(b));
+    return `<div class="grp"><h4>${ic} ${t} <small>· ${BNd(bs.length)}টি</small></h4><button type="button" data-cbg="${bs.join(",")}">${all?"সব বাদ":"সব নিন"}</button></div><div class="gl">${bs.map(b=>{const B=BABS[b],n=VERBS.filter(v=>v.b===b).length,p=prog(b);
+      return `<button type="button" class="bt ${CB.has(b)?"on":""}" data-cbt="${b}" style="--c:${B.c};--cl:${B.cl}"><span class="ck">✓</span><span class="ar">${B.key}</span><span class="nm">${BNd(b)}. ${bnm(b)}</span><span class="ct">${BNd(n)}টি ফে'ল · ${BNd(p)}% দেখা</span><span class="pb"><i style="width:${p}%"></i></span></button>`}).join("")}</div>`}).join("");
+  const n=cbSel().length,c=cbCount();
+  sh.innerHTML=`<div class="sh" role="dialog" aria-label="আমার বাব"><div class="hd"><h3>📚 আমার বাব — নিজের মতো বাছাই</h3><p>যেকোনো একটি, দুটি বা তিনটি… বাব একসাথে নিয়ে শিখুন, খেলুন, ফ্ল্যাশকার্ড দেখুন বা প্রিন্ট করুন</p><button type="button" class="x" data-cbx="1" aria-label="বন্ধ">✕</button></div>
+   <div class="bd"><div class="pre"><button type="button" data-cbp="all">✅ সব বাব</button><button type="button" data-cbp="m">🌱 শুধু মুজাররাদ</button><button type="button" data-cbp="z">🌿 শুধু মাযীদ</button>${done.length?`<button type="button" data-cbp="done">📖 যেগুলো শুরু করেছি</button>`:""}${weak.length?`<button type="button" data-cbp="weak">📕 যেখানে ভুল বেশি</button>`:""}<button type="button" data-cbp="none">🧹 সব মুছুন</button></div>${grp}</div>
+   <div class="ft"><div class="tot"><span>${n?`বাছাই: <b>${BNd(n)}টি বাব</b>`:"কোনো বাব বাছাই হয়নি"}</span><span>${n?`মোট <b>${BNd(c)}টি ফে'ল</b>`:""}</span></div>
+   <div class="acts">${[["learn","📖","শিখি",1],["practice","🎯","অনুশীলন"],["games","🎮","খেলা"],["fc","🃏","ফ্ল্যাশকার্ড"],["oral","🗣️","মুখে বলি"],["persons","👥","দামীর ও রূপ"],["ws","🖨️","প্রিন্ট/PDF"],["teach","🧑‍🏫","শিক্ষক মোড"]].map(([k,ic,t,p])=>`<button type="button" class="${p?"pri":""}" data-cba="${k}" ${n?"":"disabled"}><i>${ic}</i>${t}</button>`).join("")}</div></div></div>`;
+  const nb=sh.querySelector(".bd");if(nb)nb.scrollTop=y;
+}
+window.openCB=function(){let sh=$("cbSheet");if(!sh){sh=document.createElement("div");sh.id="cbSheet";document.body.appendChild(sh)}
+  sh.hidden=false;document.documentElement.classList.add("cbLock");drawSheet();try{sfx("pop")}catch(e){}};
+function closeCB(){const sh=$("cbSheet");if(sh)sh.hidden=true;document.documentElement.classList.remove("cbLock");cbRefresh()}
+function cbAct(k){const g=$("gmodal");if(g)g.hidden=true;closeCB();const scope=94;
+  if(k==="fc"){openFC(babList(94));return}
+  if(k==="ws"){wsSetup();return}
+  if(k==="teach"){teachSetup();const t=$("tmScope");if(t)t.value="c";return}
+  if(k==="learn"){openBab(94);scrollTo(0,0);return}
+  openBab(scope,"training");tab=k;if(k==="oral")try{ov=null}catch(e){}renderTabs();render();scrollTo(0,0)}
+document.addEventListener("click",e=>{
+  const o=e.target.closest("[data-cbopen]");if(o){e.preventDefault();e.stopPropagation();openCB();return}
+  const sh=e.target.closest("#cbSheet");if(!sh)return;
+  if(e.target===sh||e.target.closest("[data-cbx]")){closeCB();return}
+  const t=e.target.closest("[data-cbt]"),g=e.target.closest("[data-cbg]"),p=e.target.closest("[data-cbp]"),a=e.target.closest("[data-cba]");
+  if(t){const b=+t.dataset.cbt;CB.has(b)?CB.delete(b):CB.add(b)}
+  else if(g){const bs=g.dataset.cbg.split(",").map(Number),all=bs.every(b=>CB.has(b));bs.forEach(b=>all?CB.delete(b):CB.add(b))}
+  else if(p){const av=cbAvail(),k=p.dataset.cbp;av.forEach(b=>CB.delete(b));
+    const pickB=k==="all"?av:k==="m"?av.filter(b=>MUJ.includes(b)):k==="z"?av.filter(b=>!MUJ.includes(b)):k==="done"?av.filter(b=>prog(b)>0):k==="weak"?[...new Set(Object.keys(S.miss||{}).map(Number).filter(i=>VERBS[i]).map(i=>VERBS[i].b))]:[];
+    pickB.filter(b=>av.includes(b)).forEach(b=>CB.add(b))}
+  else if(a){if(!cbSel().length){toast("আগে অন্তত একটি বাব বাছাই করুন");return}cbAct(a.dataset.cba);return}
+  else return;
+  saveCB();try{sfx("pop")}catch(x){}drawSheet();
+},true);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const sh=$("cbSheet");if(sh&&!sh.hidden)closeCB();const f=$("fcOv");if(f&&!f.hidden)fcClose()}});
+// scope selects: auto open sheet when custom chosen with nothing selected
+document.addEventListener("change",e=>{const t=e.target;if(!t||!t.id)return;
+  if((t.id==="trainingScope"&&t.value==="94")||(t.id==="wsScope"&&t.value==="c")||(t.id==="tmScope"&&t.value==="c")){if(!cbSel().length)openCB()}
+  if(t.id==="tmScope"){const s=$("tmCB");if(s)s.hidden=t.value!=="c"}});
+// ---------- home / babs / tools injection ----------
+const _rh=renderHome;
+renderHome=function(){const r=_rh.apply(this,arguments);try{inject()}catch(e){console.warn(e)}return r};
+function inject(){
+  const home=document.querySelector('#babs .hpg[data-pg="home"]');
+  if(home&&!home.querySelector(".cbHome")){const sr=home.querySelector(".qtile.srst"),anchor=sr||home.querySelector(".daycard");const d=document.createElement("div");d.innerHTML=homeCard();const el=d.firstElementChild;anchor?anchor.after(el):home.prepend(el)}
+  const bp=document.querySelector('#babs .hpg[data-pg="babs"]');
+  if(bp&&!bp.querySelector(".cbHome")){const d=document.createElement("div");d.innerHTML=homeCard();const f=bp.querySelector(".sech");f?f.after(d.firstElementChild):bp.prepend(d.firstElementChild)}
+  const ts=$("trainingScope"),tc=$("tsCB");
+  if(tc&&!tc.dataset.v26){tc.dataset.v26=1;tc.innerHTML=cbSumHTML()}
+  if(ts&&cbSel().length&&ts.value==="99"){ts.value="94";if(tc)tc.hidden=false}
+  const tg=document.querySelector(".training-grid");
+  if(tg&&!tg.querySelector("[data-fc]")){const b=document.createElement("button");b.className="qtile";b.dataset.fc="1";b.innerHTML="<i>🃏</i><b>ফ্ল্যাশকার্ড</b>";tg.appendChild(b)}
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-fc]");if(!b)return;const sc=+(($("trainingScope")||{}).value||99);
+  if(sc===94&&!cbSel().length){openCB();return}const L=babList(sc);if(!L.length){toast("এই তালিকায় কোনো ফে'ল নেই");return}openFC(L)});
+// worksheet: summary + default custom
+const _ws=wsSetup;
+wsSetup=function(){const r=_ws.apply(this,arguments);try{const w=$("wsCB");if(w)w.innerHTML=cbSumHTML();const s=$("wsScope");if(s&&cbSel().length){s.value="c";if(w)w.hidden=false}}catch(e){}return r};
+// teacher mode: custom scope
+const _ts=teachSetup;
+teachSetup=function(){const r=_ts.apply(this,arguments);try{const s=$("tmScope");if(s&&!s.querySelector('option[value="c"]')){const o=document.createElement("option");o.value="c";o.textContent="✅ আমার বাছাই করা বাব";s.insertBefore(o,s.options[1]);
+  const d=document.createElement("div");d.id="tmCB";d.innerHTML=cbSumHTML();d.hidden=true;s.closest("p").after(d);if(cbSel().length){s.value="c";d.hidden=false}}}catch(e){}return r};
+// ---------- flashcards ----------
+let FC=null;
+window.openFC=function(L){let o=$("fcOv");if(!o){o=document.createElement("div");o.id="fcOv";document.body.appendChild(o)}
+  FC={deck:shuffle([...L]),tot:L.length,know:0,again:0,missed:new Set(),dir:FC?FC.dir:"ar",fl:false,src:L};o.hidden=false;document.documentElement.classList.add("cbLock");fcDraw()};
+function fcClose(){const o=$("fcOv");if(o)o.hidden=true;document.documentElement.classList.remove("cbLock");try{stopSpeak()}catch(e){}FC=null;try{renderHome()}catch(e){}}
+function fcDraw(){const o=$("fcOv");if(!FC)return;
+  const done=FC.tot-new Set(FC.deck).size+0,pct=Math.round(FC.know/FC.tot*100);
+  if(!FC.deck.length){const ms=[...FC.missed];o.innerHTML=`<div class="top"><b>🃏 ফ্ল্যাশকার্ড</b><button type="button" data-fcx="1">✕ বন্ধ</button></div><div class="stage"><div class="end"><div class="ar">بَارَكَ اللّٰهُ فِيكَ</div><h3>সেশন শেষ!</h3><div class="st"><div><b>${BNd(FC.tot)}</b>মোট কার্ড</div><div><b>${BNd(ms.length)}</b>আবার দেখতে হয়েছে</div></div>${ms.length?`<button type="button" data-fcr="m">↻ শুধু কঠিনগুলো আবার</button>`:""}<button type="button" class="gh" data-fcr="a">🔀 সবগুলো আবার</button><button type="button" class="gh" data-fcx="1">বন্ধ করুন</button></div></div>`;try{sfx("win");confetti(120,true)}catch(e){}return}
+  const i=FC.deck[0],v=VERBS[i],B=BABS[v.b]||{c:"#2E6B5E",cl:"#EAF4F0",bn:""};
+  const ar=`<div class="big">${v.p} – ${v.u}</div>`,bn=`<div class="bn">${v.bn}</div>`;
+  const front=FC.dir==="ar"?ar+`<div class="hint">👆 চাপ দিয়ে অর্থ দেখুন</div>`:bn+`<div class="hint">👆 চাপ দিয়ে আরবি দেখুন</div>`;
+  const back=(FC.dir==="ar"?bn+`<div class="ms">${v.p} – ${v.u}</div>`:ar+`<div class="sub">${v.bn}</div>`)+`<div class="sub">${v.a?`আমর: <span class="ar" style="font-size:19px">${v.a}</span>`:""}${v.m?` · মাসদার: <span class="ar" style="font-size:19px">${v.m}</span>`:""}</div>`+(v.s?`<div class="sub" style="opacity:.85"><span class="ar" style="font-size:18px">${v.s}</span><br>${v.sb||""}</div>`:"");
+  o.innerHTML=`<div class="top"><b>🃏 ফ্ল্যাশকার্ড</b><button type="button" data-fcx="1">✕ বন্ধ</button></div>
+   <div class="bar"><i style="width:${pct}%"></i></div><div class="cnt"><span>✓ জানি: ${BNd(FC.know)}/${BNd(FC.tot)}</span><span>বাকি: ${BNd(FC.deck.length)}</span></div>
+   <div class="dir"><button type="button" class="${FC.dir==="ar"?"on":""}" data-fcd="ar">আরবি → বাংলা</button><button type="button" class="${FC.dir==="bn"?"on":""}" data-fcd="bn">বাংলা → আরবি</button></div>
+   <div class="stage"><div class="card ${FC.fl?"fl":""}" data-fcf="1" style="--c:${B.c};--cl:${B.cl}"><div class="face front"><span class="tag">${B.bn}</span>${front}</div><div class="face back"><span class="tag">${B.bn}</span>${back}</div></div></div>
+   <div class="btns"><button type="button" class="again" data-fck="0">↻ আবার দেখব</button><button type="button" class="say" data-fcs="1" aria-label="শুনুন">🔊</button><button type="button" class="know" data-fck="1">✓ জানি</button></div>`;
+}
+document.addEventListener("click",e=>{if(!e.target.closest("#fcOv")||!FC&&!e.target.closest("[data-fcx]"))return;const g=s=>e.target.closest(s);
+  if(g("[data-fcx]")){fcClose();return}
+  if(g("[data-fcr]")){const m=g("[data-fcr]").dataset.fcr==="m"?[...FC.missed]:FC.src;openFC(m);return}
+  if(g("[data-fcd]")){FC.dir=g("[data-fcd]").dataset.fcd;FC.fl=false;fcDraw();return}
+  if(g("[data-fcs]")){const v=VERBS[FC.deck[0]];try{speak(v.p+" ، "+v.u)}catch(x){}return}
+  if(g("[data-fcf]")){FC.fl=!FC.fl;g("[data-fcf]").classList.toggle("fl",FC.fl);try{sfx("pop")}catch(x){}if(FC.fl&&FC.dir==="bn"){const v=VERBS[FC.deck[0]];try{speak(v.p)}catch(x){}}return}
+  if(g("[data-fck]")){const ok=g("[data-fck]").dataset.fck==="1",i=FC.deck.shift();
+    if(ok){FC.know++;try{S.seen[i]=1;save()}catch(x){}try{sfx("ok")}catch(x){}}else{FC.missed.add(i);FC.deck.splice(Math.min(FC.deck.length,3),0,i);try{sfx("pop")}catch(x){}}
+    FC.fl=false;fcDraw()}
+});
+try{if(!$("home").hidden)inject()}catch(e){}
+})();
+</script>
 </body>
 </html>
