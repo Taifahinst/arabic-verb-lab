@@ -5507,5 +5507,198 @@ document.addEventListener("click",e=>{if(!e.target.closest("#fcOv")||!FC&&!e.tar
 try{if(!$("home").hidden)inject()}catch(e){}
 })();
 </script>
+<style id="v27">
+#mtOv{position:fixed;inset:0;z-index:99994;background:var(--bg,#f4f6f5);color:var(--ink,#1b1b1b);display:flex;flex-direction:column;overflow:hidden}
+#mtOv[hidden]{display:none}
+#mtOv .mtTop{background:linear-gradient(135deg,#1f4d43,#2E6B5E 60%,#3F6E94);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+#mtOv .mtRow{display:flex;align-items:center;gap:8px}
+#mtOv .mtRow b{flex:1;font-size:15px}
+#mtOv .mtTm{background:rgba(255,255,255,.18);border-radius:999px;padding:5px 12px;font-weight:800;font-variant-numeric:tabular-nums}
+#mtOv .mtTm.low{background:#c0392b;animation:mtP 1s infinite}@keyframes mtP{50%{opacity:.6}}
+#mtOv .mtX{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:6px 12px;font:inherit;cursor:pointer}
+#mtOv .mtBar{height:6px;border-radius:6px;background:rgba(255,255,255,.2);margin-top:9px;overflow:hidden}#mtOv .mtBar i{display:block;height:100%;background:#C8A24A;transition:width .3s}
+#mtOv .mtBody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 20px}
+#mtOv .mtCard{max-width:640px;margin:0 auto;background:var(--card,#fff);border-radius:22px;padding:16px;box-shadow:0 8px 26px rgba(0,0,0,.07);text-align:center;border-top:6px solid #2E6B5E}
+#mtOv .mtNo{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted,#667);margin-bottom:6px}
+#mtOv .mtNo span{background:#EAF4F0;color:#1f4d43;border-radius:999px;padding:2px 10px;font-weight:700}
+#mtOv .qa{font-size:34px;line-height:1.6}#mtOv .qs{font-size:24px;line-height:1.9;direction:rtl}#mtOv .blank{color:#C8A24A;border-bottom:2px dashed #C8A24A;padding:0 10px}
+#mtOv .mtOpts{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:640px;margin:14px auto 0}
+#mtOv .mtO{position:relative;border:2px solid var(--line,#e2e6e8);background:var(--card,#fff);color:inherit;border-radius:16px;padding:12px 10px 12px 34px;font:inherit;font-size:16px;cursor:pointer;min-height:58px;text-align:center}
+#mtOv .mtO.ar{font-size:23px;direction:rtl}
+#mtOv .mtO .kk{position:absolute;left:9px;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:#EAF4F0;color:#1f4d43;font-size:12px;display:grid;place-items:center;font-family:system-ui;direction:ltr}
+#mtOv .mtO.sel{border-color:#3F6E94;background:#E4EEF7}
+#mtOv .mtO.ok{border-color:#2e8b57;background:#dff3e8}#mtOv .mtO.no{border-color:#c0392b;background:#fbe4e0}
+body.dark #mtOv .mtO.sel{background:#1d2e40}body.dark #mtOv .mtO.ok{background:#173a2a}body.dark #mtOv .mtO.no{background:#3d1d19}
+#mtOv .mtFb{max-width:640px;margin:10px auto 0;min-height:22px;text-align:center;font-size:14.5px}
+#mtOv .mtNav{display:flex;gap:8px;max-width:640px;margin:14px auto 0}
+#mtOv .mtNav button{flex:1;border:0;border-radius:14px;padding:12px;font:inherit;font-weight:700;cursor:pointer;background:#EAF4F0;color:#1f4d43}
+#mtOv .mtNav button.pri{background:linear-gradient(135deg,#2E6B5E,#3F6E94);color:#fff}
+#mtOv .mtNav button.sub{background:#C8A24A;color:#1b1b1b}
+#mtOv .mtPal{display:flex;flex-wrap:wrap;gap:5px;max-width:640px;margin:16px auto 0;justify-content:center}
+#mtOv .mtPal button{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--line,#d6dde0);background:var(--card,#fff);color:inherit;font:inherit;font-size:12.5px;cursor:pointer}
+#mtOv .mtPal button.an{background:#3F6E94;color:#fff;border-color:#3F6E94}#mtOv .mtPal button.cur{outline:3px solid #C8A24A}
+#mtOv .mtRes{max-width:680px;margin:0 auto}
+#mtOv .mtScore{background:linear-gradient(135deg,#1f4d43,#2E6B5E);color:#fff;border-radius:24px;padding:20px;text-align:center;position:relative;overflow:hidden}
+#mtOv .mtScore .ring{width:120px;height:120px;border-radius:50%;margin:6px auto;display:grid;place-items:center;background:conic-gradient(#C8A24A calc(var(--p)*1%),rgba(255,255,255,.18) 0)}
+#mtOv .mtScore .ring div{width:96px;height:96px;border-radius:50%;background:#1f4d43;display:grid;place-items:center;font-size:26px;font-weight:800}
+#mtOv .mtScore .gr{font-size:30px;font-family:var(--arf,'Amiri',serif)}
+#mtOv .mtStats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+#mtOv .mtStats div{background:var(--card,#fff);border-radius:14px;padding:9px 4px;text-align:center;font-size:12px;box-shadow:0 3px 10px rgba(0,0,0,.05)}#mtOv .mtStats b{display:block;font-size:20px}
+#mtOv .mtSec{background:var(--card,#fff);border-radius:18px;padding:12px 14px;margin:10px 0;box-shadow:0 3px 12px rgba(0,0,0,.05)}
+#mtOv .mtSec h4{margin:0 0 8px;font-size:15px}
+#mtOv .mtBr{display:grid;grid-template-columns:minmax(90px,38%) 1fr 54px;align-items:center;gap:8px;font-size:13px;margin:5px 0}
+#mtOv .mtBr .pb{height:9px;border-radius:9px;background:#0001;overflow:hidden}#mtOv .mtBr .pb i{display:block;height:100%}
+#mtOv .mtRv{border-top:1px solid var(--line,#e2e6e8);padding:8px 0;font-size:13.5px;text-align:start}
+#mtOv .mtRv .q{display:flex;gap:8px;align-items:baseline}#mtOv .mtRv .q b{min-width:28px}
+#mtOv .mtRv .ar{font-size:19px}#mtOv .mtRv .u{color:#c0392b}#mtOv .mtRv .c{color:#2e8b57;font-weight:700}
+#mtOv .mtRv .qh{font-size:13px}#mtOv .mtRv .qh .qa{font-size:20px;display:inline}#mtOv .mtRv .qh .qt{display:inline;font-size:13px;margin:0 6px}#mtOv .mtRv .qh .qimg,#mtOv .mtRv .qh .btn{display:none}#mtOv .mtRv .qh .qs{font-size:18px;display:inline-block;direction:rtl;unicode-bidi:isolate}#mtOv .mtRv .qh .qt{unicode-bidi:isolate}
+#mtOv .mtAct{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 30px}
+#mtOv .mtAct button{border:0;border-radius:14px;padding:12px 8px;font:inherit;font-weight:700;cursor:pointer;background:#EAF4F0;color:#1f4d43}
+#mtOv .mtAct button.pri{background:linear-gradient(135deg,#2E6B5E,#3F6E94);color:#fff}
+.mtSet .seg2{display:flex;flex-wrap:wrap;gap:6px}.mtSet h4{margin:12px 0 6px;font-size:14px}
+.mtSet .hist{font-size:12.5px;background:#FBF6E9;border:1px solid #ecdcae;border-radius:12px;padding:8px 10px;margin-top:10px}
+body.dark .mtSet .hist{background:#2d2818;border-color:#4a4127}
+.mtSet .go{width:100%;margin-top:14px;border:0;border-radius:14px;padding:13px;font:inherit;font-weight:800;font-size:16px;color:#fff;background:linear-gradient(135deg,#2E6B5E,#3F6E94);cursor:pointer}
+#cbSheet .acts button.mt{grid-column:1/-1;flex-direction:row;justify-content:center;gap:8px;background:#C8A24A;color:#1b1b1b;font-size:14px;padding:10px}
+.qtile.mtTile{background:linear-gradient(135deg,#FBF6E9,#fff)}
+#printRoot.pr-mt .mtAct,#printRoot.pr-mt .mtFilt{display:none!important}
+#printRoot.pr-mt .mtScore{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#printRoot.pr-mt .mtRv{break-inside:avoid}
+#printRoot.pr-mt{font-family:inherit}
+#printRoot.pr-mt .mtStats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}#printRoot.pr-mt .mtStats div{border:1px solid #ccc;border-radius:10px;padding:6px;text-align:center}
+#printRoot.pr-mt .mtScore{background:#1f4d43;color:#fff;border-radius:16px;padding:12px;text-align:center}#printRoot.pr-mt .ring{display:none}
+#printRoot.pr-mt .mtBr{display:grid;grid-template-columns:38% 1fr 54px;gap:8px;font-size:12px}#printRoot.pr-mt .pb{height:8px;background:#eee;border-radius:8px;overflow:hidden}#printRoot.pr-mt .pb i{display:block;height:100%}
+#printRoot.pr-mt .mtRv{border-top:1px solid #ddd;padding:5px 0;font-size:12.5px}#printRoot.pr-mt .u{color:#c0392b}#printRoot.pr-mt .c{color:#2e8b57;font-weight:700}
+#printRoot.pr-mt .qimg,#printRoot.pr-mt .btn{display:none}#printRoot.pr-mt .qa,#printRoot.pr-mt .qt{display:inline;font-size:14px;margin:0 4px}#printRoot.pr-mt .qa{font-size:18px}
+</style>
+<script id="v27">
+(function(){
+const TYN={mean:"অর্থ",form:"রূপ (মুদ্বারি/আমর/নাহি)",babq:"বাব চেনা",sigha:"সিগাহ",bahth:"বহছ",fill:"শূন্যস্থান পূরণ",listen:"শুনে চেনা",build:"রূপ গঠন",pic:"ছবি দেখে"};
+const DEF=["mean","form","babq","sigha","bahth","fill"];
+const HK=()=>"vlabmt_"+COURSE;
+const hist=()=>{try{return JSON.parse(localStorage.getItem(HK())||"[]")}catch(e){return []}};
+let MT=null,mtT=null,SET={n:20,tm:"q",mode:"exam",ty:null};
+try{Object.assign(SET,JSON.parse(localStorage.getItem("vlabmtset")||"{}"))}catch(e){}
+function grade(p){return p>=80?["مُمْتَاز","মুমতায — অসাধারণ!"]:p>=65?["جَيِّد جِدًّا","জায়্যিদ জিদ্দান — খুব ভালো"]:p>=50?["جَيِّد","জায়্যিদ — ভালো"]:p>=33?["مَقْبُول","মাকবূল — পাস, আরও অনুশীলন দরকার"]:["حَاوِلْ مَرَّةً أُخْرَى","আবার চেষ্টা করুন — আপনি পারবেন ইনশাআল্লাহ"]}
+function scopeList(v){if(v==="c")return babList(94);if(v==="99")return VERBS.map((x,i)=>i);if(v==="m")return VERBS.map((x,i)=>i).filter(i=>MUJ.includes(VERBS[i].b));if(v==="z")return VERBS.map((x,i)=>i).filter(i=>!MUJ.includes(VERBS[i].b));return babList(+v)}
+function scopeName(v){const s=$("mtScope");if(v==="c")return cbNames()||"আমার বাব";const o=s&&[...s.options].find(o=>o.value===v);return o?o.textContent.replace(/^[^\wঀ-৿]+/,"").trim():""}
+window.openMT=function(pre){
+  const types=["mean","form","babq","sigha","bahth","fill","listen","build",...(COURSE==="bd"?["pic"]:[])];
+  const ty=SET.ty&&SET.ty.length?SET.ty:DEF;
+  const H=hist(),best=H.reduce((a,x)=>Math.max(a,x.p),0);
+  modal(`<div class="mtSet"><h3>📝 মক টেস্ট — নিজেকে যাচাই করুন</h3><p class="mini">পরীক্ষার মতো করে প্রশ্নের উত্তর দিন। শেষে নম্বর, গ্রেড, কোন বাবে ও কোন ধরনে দুর্বল তার বিশ্লেষণ আর সব ভুলের সঠিক উত্তর দেখাবে। ফলাফল প্রিন্ট/PDF করা যাবে।</p>
+   <h4>📚 কোন বাব থেকে?</h4><select id="mtScope"><option value="c">✅ আমার বাছাই করা বাব</option><option value="99">সব বাব</option><option value="m">মুজাররাদ</option><option value="z">মাযীদ ও রুবাঈ</option>${cbAvail().map(b=>`<option value="${b}">${BNd(b)}. ${BABS[b].bn} — ${BABS[b].key}</option>`).join("")}${Object.keys(S.miss||{}).length?`<option value="98">📕 আমার ভুলের খাতা</option>`:""}</select><div id="mtCB">${cbSumHTML()}</div>
+   <h4>🔢 প্রশ্ন সংখ্যা</h4><div class="seg2">${[10,20,30,40,50,75,100].map(n=>`<button type="button" class="chip mtN ${n===SET.n?"on":""}" data-n="${n}">${BNd(n)}</button>`).join("")}</div>
+   <h4>⏱ সময়</h4><div class="seg2">${[["none","সময় ছাড়া"],["q","প্রতি প্রশ্নে ৩০ সেকেন্ড"],["t","পূর্ণ পরীক্ষা (গড়ে ৪৫ সে./প্রশ্ন)"]].map(([k,t])=>`<button type="button" class="chip mtTmB ${k===SET.tm?"on":""}" data-k="${k}">${t}</button>`).join("")}</div>
+   <h4>🎯 পদ্ধতি</h4><div class="seg2">${[["exam","📝 পরীক্ষা — শেষে ফলাফল"],["learn","💡 অনুশীলন — সাথে সাথে উত্তর"]].map(([k,t])=>`<button type="button" class="chip mtMd ${k===SET.mode?"on":""}" data-k="${k}">${t}</button>`).join("")}</div>
+   <h4>🧩 প্রশ্নের ধরন <small>(একাধিক বাছাই করা যায়)</small></h4><div class="seg2">${types.map(k=>`<button type="button" class="chip mtTy ${ty.includes(k)?"on":""}" data-k="${k}">${TYN[k]}</button>`).join("")}</div>
+   ${H.length?`<div class="hist">📈 আগের ফলাফল: ${H.slice(0,5).map(x=>`<b>${BNd(x.p)}%</b> <small>(${BNd(x.c)}/${BNd(x.n)})</small>`).join(" · ")}<br>🏆 সর্বোচ্চ: <b>${BNd(best)}%</b> · মোট পরীক্ষা: ${BNd(H.length)}টি</div>`:""}
+   <button type="button" class="go" id="mtGo">▶ পরীক্ষা শুরু করুন</button></div>`,"mtModal");
+  const sc=$("mtScope");sc.value=pre||(cbSel().length?"c":"99");const syncCB=()=>{$("mtCB").hidden=sc.value!=="c"};syncCB();sc.onchange=()=>{syncCB();if(sc.value==="c"&&!cbSel().length)openCB()};
+  const one=(cls,key)=>document.querySelectorAll("."+cls).forEach(b=>b.onclick=()=>{document.querySelectorAll("."+cls).forEach(x=>x.classList.remove("on"));b.classList.add("on");SET[key]=b.dataset.n?+b.dataset.n:b.dataset.k;try{sfx("pop")}catch(e){}});
+  one("mtN","n");one("mtTmB","tm");one("mtMd","mode");
+  document.querySelectorAll(".mtTy").forEach(b=>b.onclick=()=>{b.classList.toggle("on");try{sfx("pop")}catch(e){}});
+  $("mtGo").onclick=()=>{const v=sc.value;if(v==="c"&&!cbSel().length){toast("আগে অন্তত একটি বাব বাছাই করুন");openCB();return}
+    const L=scopeList(v);if(!L.length){toast("এই তালিকায় কোনো ফে'ল নেই");return}
+    SET.ty=[...document.querySelectorAll(".mtTy.on")].map(b=>b.dataset.k);if(!SET.ty.length)SET.ty=["mean"];
+    try{localStorage.setItem("vlabmtset",JSON.stringify(SET))}catch(e){}
+    $("gmodal").hidden=true;startMT(L,SET.n,SET.ty,SET.tm,SET.mode,scopeName(v))};
+};
+function gen(L,n,types){const keep=list,LS=new Set(L);list=L;const Q=[];
+  try{for(let k=0;k<n;k++){let q=null;for(let t=0;t<8;t++){const ty=pick(types);try{q=makeQ(ty)}catch(e){q=null}if(q&&q.opts&&q.opts.length>1&&LS.has(VI.get(q.v)))break;q=null}
+    if(!q){try{q=makeQ("mean")}catch(e){}}if(q)Q.push(q)}}finally{list=keep}return Q}
+function startMT(L,n,types,tm,mode,name){clearInterval(mtT);
+  const Q=gen(L,n,types);if(!Q.length){toast("প্রশ্ন তৈরি করা যায়নি");return}
+  MT={Q,L,types,tm,mode,name,cur:0,ans:Array(Q.length).fill(null),done:false,t0:Date.now(),left:tm==="t"?Q.length*45:30};
+  let o=$("mtOv");if(!o){o=document.createElement("div");o.id="mtOv";document.body.appendChild(o)}o.hidden=false;document.documentElement.classList.add("cbLock");
+  try{sfx("start")}catch(e){}draw();tick()}
+function tick(){clearInterval(mtT);if(!MT||MT.done||MT.tm==="none")return;
+  mtT=setInterval(()=>{if(!MT||MT.done){clearInterval(mtT);return}MT.left--;const e=document.querySelector("#mtOv .mtTm");
+    if(e){e.textContent="⏱ "+fmt(MT.left);e.classList.toggle("low",MT.left<=(MT.tm==="t"?60:5))}
+    if(MT.left<=0){if(MT.tm==="t"){clearInterval(mtT);toast("⏰ সময় শেষ!");finish()}else{timeoutQ()}}},1000)}
+const fmt=s=>s>=60?BNd(Math.floor(s/60))+":"+BNd(String(s%60).padStart(2,"0")):BNd(s);
+function timeoutQ(){if(MT.mode==="learn"){if(MT.ans[MT.cur]==null){MT.ans[MT.cur]="";showFb()}}else{next()}}
+function next(){if(MT.cur<MT.Q.length-1){MT.cur++;if(MT.tm==="q")MT.left=30;draw();if(MT.tm==="q")tick()}else finish()}
+function draw(){const o=$("mtOv"),q=MT.Q[MT.cur],N=MT.Q.length,a=MT.ans[MT.cur],nA=MT.ans.filter(x=>x!=null).length,learn=MT.mode==="learn",locked=learn&&a!=null;
+  const cls=q.bn||q.bnS||q.all?"bn":"ar";
+  o.innerHTML=`<div class="mtTop"><div class="mtRow"><b>📝 মক টেস্ট · ${MT.name||""}</b>${MT.tm!=="none"?`<span class="mtTm">⏱ ${fmt(MT.left)}</span>`:""}<button type="button" class="mtX" data-mt="x">✕</button></div><div class="mtBar"><i style="width:${Math.round((learn?MT.cur+(a!=null?1:0):nA)/N*100)}%"></i></div></div>
+  <div class="mtBody"><div class="mtCard"><div class="mtNo"><span>প্রশ্ন ${BNd(MT.cur+1)} / ${BNd(N)}</span><small>${TYN[q.type]||""}</small></div>${q.html}</div>
+  <div class="mtOpts">${q.opts.map((x,k)=>{let c="";if(locked){if(q.ans.includes(x))c="ok";else if(x===a)c="no"}else if(x===a)c="sel";return `<button type="button" class="mtO ${cls} ${c}" data-o="${encodeURIComponent(x)}"><span class="kk">${BNd(k+1)}</span>${q.all?`<span class="ar">${x}</span>`:x}</button>`}).join("")}</div>
+  <div class="mtFb" id="mtFb">${locked?fbTxt(q,a):""}</div>
+  <div class="mtNav">${learn?`<button type="button" class="pri" data-mt="n" ${locked?"":"disabled style='opacity:.5'"}>${MT.cur<N-1?"পরের প্রশ্ন ➡":"ফলাফল দেখুন 🏁"}</button>`:`<button type="button" data-mt="p" ${MT.cur?"":"disabled style='opacity:.5'"}>⬅ আগের</button>${MT.cur<N-1?`<button type="button" class="pri" data-mt="n">${a==null?"বাদ দিন ➡":"পরের ➡"}</button>`:""}<button type="button" class="sub" data-mt="f">জমা দিন ✔</button>`}</div>
+  ${learn?"":`<div class="mtPal">${MT.ans.map((x,k)=>`<button type="button" class="${x!=null?"an":""} ${k===MT.cur?"cur":""}" data-mtj="${k}">${BNd(k+1)}</button>`).join("")}</div>`}</div>`;
+  const sy=o.querySelector(".mtCard [data-say]");if(sy)sy.onclick=()=>speak(sy.dataset.say);
+  const pl=o.querySelector("#play");if(pl)pl.onclick=()=>speak(q.say);
+  if(q.type==="listen"&&a==null)setTimeout(()=>{try{speak(q.say)}catch(e){}},250);
+  o.querySelector(".mtBody").scrollTop=0}
+function fbTxt(q,a){const ok=q.ans.includes(a);return (ok?"✅ সঠিক! ":a===""?"⏰ সময় শেষ — ":"❌ ভুল — ")+(ok?"":"সঠিক উত্তর: <b>"+q.ans[0]+"</b> · ")+`<span class="ar">${q.v.p}</span> – ${q.v.bn}`}
+function showFb(){const q=MT.Q[MT.cur],a=MT.ans[MT.cur];clearInterval(mtT);draw();try{a!==""&&q.ans.includes(a)?sfx("ok"):sfx("no")}catch(e){}}
+function finish(){if(!MT||MT.done)return;const un=MT.ans.filter(x=>x==null).length;
+  if(MT.mode==="exam"&&un&&MT.left>0&&!MT._force){if(!confirm2(un))return}
+  clearInterval(mtT);MT.done=true;const Q=MT.Q;let c=0;
+  Q.forEach((q,k)=>{const a=MT.ans[k],ok=a!=null&&a!==""&&q.ans.includes(a);if(ok)c++;if(a!=null)try{rec(q.v,"g_"+q.type,ok)}catch(e){}});
+  const p=Math.round(c/Q.length*100),secs=Math.round((Date.now()-MT.t0)/1000);MT.res={c,p,secs};
+  const H=hist();H.unshift({p,c,n:Q.length,d:Date.now(),s:MT.name});try{localStorage.setItem(HK(),JSON.stringify(H.slice(0,30)))}catch(e){}
+  try{if(p>=65){sfx("win");confetti(160,true)}else sfx("ok")}catch(e){}try{save()}catch(e){}
+  drawRes("w")}
+function confirm2(un){const o=$("mtFb");if(MT._ask){MT._ask=0;return true}MT._ask=1;if(o)o.innerHTML=`⚠️ এখনো <b>${BNd(un)}টি</b> প্রশ্নের উত্তর দেননি। নিশ্চিত হলে আবার «জমা দিন» চাপুন।`;setTimeout(()=>{if(MT)MT._ask=0},6000);return false}
+function brk(map,lab){return Object.entries(map).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).map(([k,[ok,n]])=>{const p=Math.round(ok/n*100),col=p>=80?"#2e8b57":p>=50?"#C8A24A":"#c0392b";return `<div class="mtBr"><span>${lab(k)}</span><span class="pb"><i style="width:${p}%;background:${col}"></i></span><span>${BNd(ok)}/${BNd(n)}</span></div>`}).join("")}
+function drawRes(filt){const o=$("mtOv"),Q=MT.Q,{c,p,secs}=MT.res,[ga,gb]=grade(p);
+  const byT={},byB={};Q.forEach((q,k)=>{const ok=MT.ans[k]!=null&&q.ans.includes(MT.ans[k]);const t=byT[q.type]=byT[q.type]||[0,0];t[1]++;if(ok)t[0]++;const bb=byB[q.v.b]=byB[q.v.b]||[0,0];bb[1]++;if(ok)bb[0]++});
+  const wrong=Q.map((q,k)=>k).filter(k=>!(MT.ans[k]!=null&&Q[k].ans.includes(MT.ans[k]))),skip=MT.ans.filter(x=>x==null||x==="").length;
+  const show=filt==="w"?wrong:Q.map((q,k)=>k);
+  o.innerHTML=`<div class="mtTop"><div class="mtRow"><b>🏁 ফলাফল · ${MT.name||""}</b><button type="button" class="mtX" data-mt="x">✕ বন্ধ</button></div></div>
+  <div class="mtBody"><div class="mtRes" id="mtResBox">
+   <div class="mtScore"><div class="ring" style="--p:${p}"><div>${BNd(p)}%</div></div><div class="gr">${ga}</div><div>${gb}</div><div style="opacity:.85;font-size:13px;margin-top:4px">${MT.name||""} · ${new Date().toLocaleDateString("bn-BD")}</div></div>
+   <div class="mtStats"><div><b>${BNd(Q.length)}</b>মোট প্রশ্ন</div><div><b style="color:#2e8b57">${BNd(c)}</b>সঠিক</div><div><b style="color:#c0392b">${BNd(Q.length-c-skip)}</b>ভুল</div><div><b>${BNd(skip)}</b>উত্তর নেই</div></div>
+   <div class="mtStats" style="grid-template-columns:1fr 1fr"><div><b>${fmt(secs)}</b>সময় লেগেছে${secs>=60?" (মি:সে)":" (সে.)"}</div><div><b>${BNd(Math.round(secs/Q.length))} সে.</b>গড়ে প্রতি প্রশ্নে</div></div>
+   <div class="mtSec"><h4>🧩 প্রশ্নের ধরন অনুযায়ী</h4>${brk(byT,k=>TYN[k]||k)}</div>
+   <div class="mtSec"><h4>📚 বাব অনুযায়ী <small>(দুর্বলটি উপরে)</small></h4>${brk(byB,k=>BABS[k]?BABS[k].bn:k)}</div>
+   <div class="mtAct"><button type="button" class="pri" data-mt="rw" ${wrong.length?"":"disabled style='opacity:.5'"}>↻ শুধু ভুলগুলো নিয়ে আবার</button><button type="button" class="pri" data-mt="again">🔀 নতুন প্রশ্নে আবার</button><button type="button" data-mt="fc" ${wrong.length?"":"disabled style='opacity:.5'"}>🃏 ভুলগুলো ফ্ল্যাশকার্ডে</button><button type="button" data-mt="pr">🖨️ ফলাফল প্রিন্ট / PDF</button><button type="button" data-mt="set">⚙️ নতুন পরীক্ষা সেট করুন</button><button type="button" data-mt="x">🏠 বন্ধ করুন</button></div>
+   <div class="mtSec"><h4>📋 উত্তর পর্যালোচনা</h4><div class="seg2 mtFilt" style="display:flex;gap:6px;margin-bottom:6px"><button type="button" class="chip ${filt==="w"?"on":""}" data-mtf="w">❌ শুধু ভুল (${BNd(wrong.length)})</button><button type="button" class="chip ${filt==="a"?"on":""}" data-mtf="a">সব প্রশ্ন (${BNd(Q.length)})</button></div>
+   ${show.length?show.map(k=>{const q=Q[k],a=MT.ans[k],ok=a!=null&&q.ans.includes(a);const sp=x=>q.all||cls(q)==="ar"?`<span class="ar">${x}</span>`:x;
+     return `<div class="mtRv"><div class="q"><b>${ok?"✅":"❌"} ${BNd(k+1)}.</b><span class="qh">${q.html}</span></div><div>${!ok?`আপনার উত্তর: <span class="u">${a==null||a===""?"— (উত্তর দেননি)":sp(a)}</span> · `:""}সঠিক: <span class="c">${sp(q.ans[0])}</span> · <small><span class="ar">${q.v.p} – ${q.v.u}</span> = ${q.v.bn}</small></div></div>`}).join(""):"<p>মাশাআল্লাহ! কোনো ভুল নেই 🌟</p>"}</div>
+  </div></div>`}
+const cls=q=>q.bn||q.bnS||q.all?"bn":"ar";
+function mtPrint(){const box=$("mtResBox");if(!box)return;const old=$("printRoot");if(old)old.remove();
+  const r=document.createElement("div");r.id="printRoot";r.className="pr-mt";
+  r.innerHTML=`<div class="prHead"><b>Arabic Verb Lab</b><span>📝 মক টেস্ট — ফলাফল</span><span>শরীফুল ইসলাম সজীব</span></div><div style="margin:6px 0 10px;font-size:13px">শিক্ষার্থীর নাম: ............................................ &nbsp; তারিখ: ${new Date().toLocaleDateString("bn-BD")}</div>`+box.innerHTML+`<div class="prFoot">Arabic Verb Lab · শরীফুল ইসলাম সজীব</div>`;
+  r.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
+  document.body.appendChild(r);document.body.classList.add("printing");window.__mtPR=r;
+  setTimeout(()=>{try{window.print()}catch(e){toast("প্রিন্ট খোলা যায়নি")}},80)}
+addEventListener("beforeprint",()=>{const r=window.__mtPR;if(!r)return;const cur=$("printRoot");if(cur!==r){if(cur)cur.remove();document.body.appendChild(r);document.body.classList.add("printing")}});
+addEventListener("afterprint",()=>{window.__mtPR=null});
+function close(){clearInterval(mtT);MT=null;const o=$("mtOv");if(o)o.hidden=true;document.documentElement.classList.remove("cbLock");try{stopSpeak()}catch(e){}try{renderHome()}catch(e){}}
+document.addEventListener("click",e=>{const o=e.target.closest("#mtOv");if(!o||!MT)return;
+  const op=e.target.closest(".mtO");
+  if(op&&!MT.done){const v=decodeURIComponent(op.dataset.o);if(MT.mode==="learn"){if(MT.ans[MT.cur]!=null)return;MT.ans[MT.cur]=v;showFb();try{speak(MT.Q[MT.cur].v.p)}catch(x){}}else{MT.ans[MT.cur]=v;try{sfx("pop")}catch(x){}draw();if(MT.cur<MT.Q.length-1)setTimeout(()=>{if(MT&&!MT.done&&MT.ans[MT.cur]===v){next()}},450)}return}
+  const j=e.target.closest("[data-mtj]");if(j){MT.cur=+j.dataset.mtj;draw();return}
+  const f=e.target.closest("[data-mtf]");if(f){drawRes(f.dataset.mtf);return}
+  const b=e.target.closest("[data-mt]");if(!b)return;const k=b.dataset.mt;
+  if(k==="x"){if(!MT.done&&MT.ans.some(x=>x!=null)&&!MT._xa){MT._xa=1;toast("আবার ✕ চাপলে পরীক্ষা বাতিল হবে");setTimeout(()=>{if(MT)MT._xa=0},2500);return}close();return}
+  if(k==="n"){next();return}if(k==="p"){if(MT.cur){MT.cur--;draw()}return}if(k==="f"){finish();return}
+  if(k==="rw"){const W=[...new Set(MT.Q.filter((q,i)=>!(MT.ans[i]!=null&&q.ans.includes(MT.ans[i]))).map(q=>VI.get(q.v)))];const n=Math.max(10,Math.min(W.length*2,MT.Q.length));startMT(W,n,MT.types,MT.tm,MT.mode,"ভুলগুলোর পুনঃপরীক্ষা");return}
+  if(k==="again"){startMT(MT.L,MT.Q.length,MT.types,MT.tm,MT.mode,MT.name);return}
+  if(k==="fc"){const W=[...new Set(MT.Q.filter((q,i)=>!(MT.ans[i]!=null&&q.ans.includes(MT.ans[i]))).map(q=>VI.get(q.v)))];close();openFC(W);return}
+  if(k==="pr"){mtPrint();return}
+  if(k==="set"){close();openMT();return}
+});
+document.addEventListener("keydown",e=>{if(!MT||MT.done||$("mtOv").hidden)return;const n=+e.key;if(n>=1&&n<=4){const b=document.querySelectorAll("#mtOv .mtO")[n-1];if(b)b.click()}else if(e.key==="Enter"||e.key==="ArrowLeft"){const b=document.querySelector('#mtOv [data-mt="n"]');if(b&&!b.disabled)b.click()}});
+// entry points
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mtopen]");if(!b)return;e.preventDefault();const g=$("gmodal");if(g)g.hidden=true;
+  const sh=$("cbSheet");const fromSheet=sh&&!sh.hidden;if(fromSheet){sh.hidden=true;document.documentElement.classList.remove("cbLock")}
+  let pre=b.dataset.mtopen||"";if(!pre&&$("trainingScope")&&b.closest(".training-grid")){const v=$("trainingScope").value;pre=v==="94"?"c":(+v<=20?v:"")}openMT(pre)},true);
+function inject2(){
+  const tg=document.querySelector(".training-grid");
+  if(tg&&!tg.querySelector("[data-mtopen]")){const b=document.createElement("button");b.className="qtile mtTile";b.dataset.mtopen="";b.innerHTML="<i>📝</i><b>মক টেস্ট</b>";tg.appendChild(b)}
+  const home=document.querySelector('#babs .hpg[data-pg="home"] .cbHome');
+  if(home&&!document.querySelector('#babs .hpg[data-pg="home"] .mtHomeT')){const b=document.createElement("button");b.type="button";b.className="qtile wide mtTile mtHomeT";b.dataset.mtopen="";b.style.cssText="--c:#C8A24A;width:100%;margin:6px 0";b.innerHTML="<i>📝</i><b>মক টেস্ট — নিজেকে যাচাই করুন</b><small>১০ থেকে ১০০ প্রশ্ন · সময়সহ · গ্রেড ও দুর্বলতা বিশ্লেষণ · প্রিন্ট</small>";home.after(b)}
+}
+Object.defineProperty(window,"MTst",{get:()=>MT});const _rh2=renderHome;renderHome=function(){const r=_rh2.apply(this,arguments);try{inject2()}catch(e){console.warn(e)}return r};
+try{inject2()}catch(e){}
+// add to «আমার বাব» sheet
+new MutationObserver(()=>{const a=document.querySelector("#cbSheet .acts");if(a&&!a.querySelector("[data-mtopen]")){const b=document.createElement("button");b.type="button";b.className="mt";b.dataset.mtopen="c";b.innerHTML="<i>📝</i> মক টেস্ট দিন (১০–১০০ প্রশ্ন)";if(!cbSel().length)b.disabled=true;a.appendChild(b)}}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body>
 </html>
