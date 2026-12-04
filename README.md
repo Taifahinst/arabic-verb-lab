@@ -8,7 +8,9 @@
 
 📒 **ছবি দেখে আরবি শিখি (ছোটদের জন্য):** https://taifahinst.github.io/arabic-verb-lab/bidaya/
 
-📴 **ইন্টারনেট ছাড়া চালাতে:** `offline.html` ফাইলটি ডাউনলোড করে খুলুন।
+📲 **অ্যান্ড্রয়েড অ্যাপ:** https://taifahinst.github.io/arabic-verb-lab/ArabicVerbLab.apk
+
+📴 **ইন্টারনেট ছাড়া চালাতে:** `arabic-verb-lab/offline.html` ফাইলটি ডাউনলোড করে খুলুন।
 
 ---
 
