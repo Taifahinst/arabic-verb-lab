@@ -5674,21 +5674,22 @@ const plain=h=>{const d=document.createElement("div");d.innerHTML=String(h).repl
 async function fontsReady(){try{await Promise.all([`700 30px "Anek Bangla"`,`400 30px "Anek Bangla"`,`400 30px "Noto Naskh Arabic"`,`700 30px "Noto Naskh Arabic"`,`400 30px "Noto Sans Bengali"`].map(f=>document.fonts.load(f,"আবক فَعَلَ")));await document.fonts.ready}catch(e){}}
 function rr(c,x,y,w,h,r,fill,stroke){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke()}}
 function buildPages(){
-  const W=1240,H=1754,M=70,Q=MT.Q,{c,p,secs}=MT.res,[ga,gb]=grade(p),pages=[];let cv,x,y;
+  const W=1240,H=1754,M=70,Q=MT.Q,{c,p,secs}=MT.res,[ga,gb]=grade(p),pages=[];let cv,x,y;pages.runs=[];
+  const rec=(s,X,Y,size)=>{const w=x.measureText(s).width,al=x.textAlign;const L=al==="right"||al==="end"?X-w:al==="center"?X-w/2:X;pages.runs[pages.length-1].push({s:String(s),x:L,y:Y,size,w})};
   const date=new Date().toLocaleDateString("bn-BD");
-  const T=(s,X,Y,o={})=>{x.font=`${o.w||400} ${o.s||26}px ${o.ar?FA:FB}`;x.fillStyle=o.c||"#1b1b1b";x.textAlign=o.al||"left";x.direction=o.rtl?"rtl":"ltr";x.fillText(s,X,Y);x.direction="ltr"};
+  const T=(s,X,Y,o={})=>{x.font=`${o.w||400} ${o.s||26}px ${o.ar?FA:FB}`;x.fillStyle=o.c||"#1b1b1b";x.textAlign=o.al||"left";x.direction=o.rtl?"rtl":"ltr";x.fillText(s,X,Y);rec(s,X,Y,o.s||26);x.direction="ltr"};
   const wrap=(s,X,Y,maxW,o={})=>{x.font=`${o.w||400} ${o.s||24}px ${o.ar?FA:FB}`;const ws=String(s).split(" ");let line="",n=0;const lh=o.lh||(o.s||24)*1.55;
-    ws.forEach(w=>{const t=line?line+" "+w:w;if(x.measureText(t).width>maxW&&line){x.fillStyle=o.c||"#1b1b1b";x.textAlign="left";x.fillText(line,X,Y+n*lh);n++;line=w}else line=t});
-    if(line){x.fillStyle=o.c||"#1b1b1b";x.textAlign="left";x.fillText(line,X,Y+n*lh);n++}return n*lh};
+    ws.forEach(w=>{const t=line?line+" "+w:w;if(x.measureText(t).width>maxW&&line){x.fillStyle=o.c||"#1b1b1b";x.textAlign="left";x.fillText(line,X,Y+n*lh);rec(line,X,Y+n*lh,o.s||24);n++;line=w}else line=t});
+    if(line){x.fillStyle=o.c||"#1b1b1b";x.textAlign="left";x.fillText(line,X,Y+n*lh);rec(line,X,Y+n*lh,o.s||24);n++}return n*lh};
   const measure=(s,maxW,o={})=>{x.font=`${o.w||400} ${o.s||24}px ${o.ar?FA:FB}`;let line="",n=0;String(s).split(" ").forEach(w=>{const t=line?line+" "+w:w;if(x.measureText(t).width>maxW&&line){n++;line=w}else line=t});return (n+1)*(o.lh||(o.s||24)*1.55)};
-  const newPage=()=>{cv=document.createElement("canvas");cv.width=W;cv.height=H;x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);
-    x.fillStyle="#2E6B5E";x.fillRect(0,0,W,96);x.fillStyle="#C8A24A";x.fillRect(0,96,W,5);
+  const newPage=()=>{cv=document.createElement("canvas");cv.width=W;cv.height=H;x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);pages.push(cv);
+    pages.runs.push([]);x.fillStyle="#2E6B5E";x.fillRect(0,0,W,96);x.fillStyle="#C8A24A";x.fillRect(0,96,W,5);
     T("Arabic Verb Lab · মক টেস্ট — ফলাফল",M,60,{s:34,w:700,c:"#fff"});T("শরীফুল ইসলাম সজীব",W-M,60,{s:24,c:"#fff",al:"right"});
-    pages.push(cv);y=150};
+    y=150};
   const need=h=>{if(y+h>H-90)newPage()};
   newPage();
   T("শিক্ষার্থীর নাম: ...............................................",M,y,{s:26});T("তারিখ: "+date,W-M,y,{s:26,al:"right"});y+=46;
-  wrap("বিষয়: "+(MT.name||"")+" · প্রশ্নের ধরন: "+MT.types.map(t=>TYN[t]||t).join("، "),M,y,W-2*M,{s:22,c:"#555"});y+=measure("বিষয়: "+(MT.name||"")+" · প্রশ্নের ধরন: "+MT.types.map(t=>TYN[t]||t).join("، "),W-2*M,{s:22})+14;
+  wrap("বিষয়: "+(MT.name||"")+" · প্রশ্নের ধরন: "+MT.types.map(t=>TYN[t]||t).join(", "),M,y,W-2*M,{s:22,c:"#555"});y+=measure("বিষয়: "+(MT.name||"")+" · প্রশ্নের ধরন: "+MT.types.map(t=>TYN[t]||t).join(", "),W-2*M,{s:22})+14;
   // score box
   rr(x,M,y,W-2*M,230,28,"#1f4d43");x.beginPath();x.lineWidth=22;x.strokeStyle="rgba(255,255,255,.2)";x.arc(M+150,y+115,80,0,Math.PI*2);x.stroke();
   x.beginPath();x.strokeStyle="#C8A24A";x.arc(M+150,y+115,80,-Math.PI/2,-Math.PI/2+Math.PI*2*p/100);x.stroke();
@@ -5709,19 +5710,31 @@ function buildPages(){
     const tw=W-2*M-60,h=measure(l1,tw,{s:25})+measure(l2,tw,{s:23})+measure(l3,tw,{s:21})+24;need(h);
     rr(x,M,y,W-2*M,h,14,ok?"#f1f8f4":"#fdf1ef");T(ok?"✓":"✗",M+16,y+36,{s:32,w:700,c:ok?"#2e8b57":"#c0392b"});
     let yy=y+34;yy+=wrap(l1,M+52,yy,tw,{s:25,w:700});yy+=wrap(l2,M+52,yy,tw,{s:23,c:ok?"#2e8b57":"#9b2f1f"});wrap(l3,M+52,yy,tw,{s:21,c:"#555"});y+=h+10});
-  pages.forEach((pg,i)=>{const cx=pg.getContext("2d");cx.font=`400 20px ${FB}`;cx.fillStyle="#888";cx.textAlign="center";cx.fillText(`Arabic Verb Lab · শরীফুল ইসলাম সজীব · পৃষ্ঠা ${BNd(i+1)}/${BNd(pages.length)}`,W/2,H-40)});
+  pages.forEach((pg,i)=>{const cx=pg.getContext("2d");cx.font=`400 20px ${FB}`;cx.fillStyle="#888";cx.textAlign="center";const ft=`Arabic Verb Lab · শরীফুল ইসলাম সজীব · পৃষ্ঠা ${BNd(i+1)}/${BNd(pages.length)}`;cx.fillText(ft,W/2,H-40);const fw=cx.measureText(ft).width;pages.runs[i].push({s:ft,x:W/2-fw/2,y:H-40,size:20,w:fw})});
   return pages}
 function pdfBytes(pages){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const put=b=>{if(typeof b==="string")b=enc.encode(b);parts.push(b);len+=b.length};
-  const n=pages.length,kids=[];put("%PDF-1.4\n");
+  const n=pages.length,kids=[],FB0=3+n*3;put("%PDF-1.4\n");
+  const hex=t=>{let h="";for(const ch of t){const c=ch.codePointAt(0);if(c>0xFFFF)continue;h+=c.toString(16).padStart(4,"0")}return h};
+  const AR="\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF",RX=new RegExp(`[${AR}]+(?:[\\s\u2013\\-\u060C\u061F.]+[${AR}]+)*`,"g");
+  const vis=t=>t.replace(RX,m=>"\u200F"+[...m].reverse().join(""));
+  const K=595.28/1240,runsOf=i=>((pages.runs||[])[i]||[]).filter(r=>r.s.trim()).map(r=>{const t=vis(r.s.replace(/[\u{10000}-\u{10FFFF}]/gu,"").replace(/\uFE0F/g,""));const h=hex(t),cnt=h.length/4;if(!cnt)return "";
+    const fs=r.size*K,tz=Math.max(1,Math.min(400,100*(r.w*K)/(cnt*fs*0.5)));return `BT 3 Tr /F1 ${fs.toFixed(2)} Tf ${tz.toFixed(1)} Tz 1 0 0 1 ${(r.x*K).toFixed(2)} ${(841.89-r.y*K).toFixed(2)} Tm <${h}> Tj ET`}).join("\n");
   const obj=(id,head,stream)=>{offs[id]=len;put(`${id} 0 obj\n`+head);if(stream){put("stream\n");put(stream);put("\nendstream")}put("\nendobj\n")};
   obj(1,"<< /Type /Catalog /Pages 2 0 R >>");for(let i=0;i<n;i++)kids.push(`${3+i*3} 0 R`);
   obj(2,`<< /Type /Pages /Count ${n} /Kids [${kids.join(" ")}] >>`);
   pages.forEach((cv,i)=>{const b=atob(cv.toDataURL("image/jpeg",0.88).split(",")[1]),jp=new Uint8Array(b.length);for(let k=0;k<b.length;k++)jp[k]=b.charCodeAt(k);
-    const pid=3+i*3,cid=pid+1,iid=pid+2,cs=enc.encode("q 595.28 0 0 841.89 0 0 cm /Im0 Do Q");
-    obj(pid,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${iid} 0 R >> >> /Contents ${cid} 0 R >>`);
+    const pid=3+i*3,cid=pid+1,iid=pid+2,cs=enc.encode("q 595.28 0 0 841.89 0 0 cm /Im0 Do Q\n"+runsOf(i));
+    obj(pid,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${iid} 0 R >> /Font << /F1 ${FB0} 0 R >> >> /Contents ${cid} 0 R >>`);
     obj(cid,`<< /Length ${cs.length} >>\n`,cs);
     obj(iid,`<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jp.length} >>\n`,jp)});
-  const tot=3+n*3,xo=len;let xr=`xref\n0 ${tot}\n0000000000 65535 f \n`;for(let i=1;i<tot;i++)xr+=String(offs[i]).padStart(10,"0")+" 00000 n \n";
+  let cm="/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n";
+  for(let b=0;b<256;b+=100){const e=Math.min(256,b+100);cm+=`${e-b} beginbfrange\n`;for(let k=b;k<e;k++){const hh=k.toString(16).padStart(2,"0");cm+=`<${hh}00> <${hh}FF> <${hh}00>\n`}cm+="endbfrange\n"}
+  cm+="endcmap\nCMapName currentdict /CMap defineresource pop\nend\nend";const cmb=enc.encode(cm);
+  obj(FB0,`<< /Type /Font /Subtype /Type0 /BaseFont /VLText /Encoding /Identity-H /DescendantFonts [${FB0+1} 0 R] /ToUnicode ${FB0+3} 0 R >>`);
+  obj(FB0+1,`<< /Type /Font /Subtype /CIDFontType2 /BaseFont /VLText /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor ${FB0+2} 0 R /DW 500 /CIDToGIDMap /Identity >>`);
+  obj(FB0+2,"<< /Type /FontDescriptor /FontName /VLText /Flags 4 /FontBBox [0 -200 1000 900] /ItalicAngle 0 /Ascent 900 /Descent -200 /CapHeight 700 /StemV 80 >>");
+  obj(FB0+3,`<< /Length ${cmb.length} >>\n`,cmb);
+  const tot=FB0+4,xo=len;let xr=`xref\n0 ${tot}\n0000000000 65535 f \n`;for(let i=1;i<tot;i++)xr+=String(offs[i]).padStart(10,"0")+" 00000 n \n";
   put(xr+`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF\n`);
   const out=new Uint8Array(len);let o=0;parts.forEach(b=>{out.set(b,o);o+=b.length});return out}
 const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
