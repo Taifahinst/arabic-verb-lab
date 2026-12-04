@@ -5654,7 +5654,7 @@ function drawRes(filt){const o=$("mtOv"),Q=MT.Q,{c,p,secs}=MT.res,[ga,gb]=grade(
    <div class="mtStats" style="grid-template-columns:1fr 1fr"><div><b>${fmt(secs)}</b>সময় লেগেছে${secs>=60?" (মি:সে)":" (সে.)"}</div><div><b>${BNd(Math.round(secs/Q.length))} সে.</b>গড়ে প্রতি প্রশ্নে</div></div>
    <div class="mtSec"><h4>🧩 প্রশ্নের ধরন অনুযায়ী</h4>${brk(byT,k=>TYN[k]||k)}</div>
    <div class="mtSec"><h4>📚 বাব অনুযায়ী <small>(দুর্বলটি উপরে)</small></h4>${brk(byB,k=>BABS[k]?BABS[k].bn:k)}</div>
-   <div class="mtAct"><button type="button" class="pri" data-mt="rw" ${wrong.length?"":"disabled style='opacity:.5'"}>↻ শুধু ভুলগুলো নিয়ে আবার</button><button type="button" class="pri" data-mt="again">🔀 নতুন প্রশ্নে আবার</button><button type="button" data-mt="fc" ${wrong.length?"":"disabled style='opacity:.5'"}>🃏 ভুলগুলো ফ্ল্যাশকার্ডে</button><button type="button" data-mt="pr">🖨️ ফলাফল প্রিন্ট / PDF</button><button type="button" data-mt="set">⚙️ নতুন পরীক্ষা সেট করুন</button><button type="button" data-mt="x">🏠 বন্ধ করুন</button></div>
+   <div class="mtAct"><button type="button" class="pri" data-mt="rw" ${wrong.length?"":"disabled style='opacity:.5'"}>↻ শুধু ভুলগুলো নিয়ে আবার</button><button type="button" class="pri" data-mt="again">🔀 নতুন প্রশ্নে আবার</button><button type="button" data-mt="fc" ${wrong.length?"":"disabled style='opacity:.5'"}>🃏 ভুলগুলো ফ্ল্যাশকার্ডে</button><button type="button" class="pri" data-mt="pdf">📄 PDF ডাউনলোড</button><button type="button" data-mt="img">🖼️ ছবি হিসেবে রাখুন</button><button type="button" data-mt="share">📤 শেয়ার (WhatsApp/Drive)</button><button type="button" data-mt="pr">🖨️ প্রিন্ট করুন</button><button type="button" data-mt="set">⚙️ নতুন পরীক্ষা সেট করুন</button><button type="button" data-mt="x">🏠 বন্ধ করুন</button></div>
    <div class="mtSec"><h4>📋 উত্তর পর্যালোচনা</h4><div class="seg2 mtFilt" style="display:flex;gap:6px;margin-bottom:6px"><button type="button" class="chip ${filt==="w"?"on":""}" data-mtf="w">❌ শুধু ভুল (${BNd(wrong.length)})</button><button type="button" class="chip ${filt==="a"?"on":""}" data-mtf="a">সব প্রশ্ন (${BNd(Q.length)})</button></div>
    ${show.length?show.map(k=>{const q=Q[k],a=MT.ans[k],ok=a!=null&&q.ans.includes(a);const sp=x=>q.all||cls(q)==="ar"?`<span class="ar">${x}</span>`:x;
      return `<div class="mtRv"><div class="q"><b>${ok?"✅":"❌"} ${BNd(k+1)}.</b><span class="qh">${q.html}</span></div><div>${!ok?`আপনার উত্তর: <span class="u">${a==null||a===""?"— (উত্তর দেননি)":sp(a)}</span> · `:""}সঠিক: <span class="c">${sp(q.ans[0])}</span> · <small><span class="ar">${q.v.p} – ${q.v.u}</span> = ${q.v.bn}</small></div></div>`}).join(""):"<p>মাশাআল্লাহ! কোনো ভুল নেই 🌟</p>"}</div>
@@ -5664,10 +5664,80 @@ function mtPrint(){const box=$("mtResBox");if(!box)return;const old=$("printRoot
   const r=document.createElement("div");r.id="printRoot";r.className="pr-mt";
   r.innerHTML=`<div class="prHead"><b>Arabic Verb Lab</b><span>📝 মক টেস্ট — ফলাফল</span><span>শরীফুল ইসলাম সজীব</span></div><div style="margin:6px 0 10px;font-size:13px">শিক্ষার্থীর নাম: ............................................ &nbsp; তারিখ: ${new Date().toLocaleDateString("bn-BD")}</div>`+box.innerHTML+`<div class="prFoot">Arabic Verb Lab · শরীফুল ইসলাম সজীব</div>`;
   r.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
-  document.body.appendChild(r);document.body.classList.add("printing");window.__mtPR=r;
+  document.body.appendChild(r);document.body.classList.add("printing");window.__mtPR=r;setTimeout(()=>{window.__mtPR=null},4000);
   setTimeout(()=>{try{window.print()}catch(e){toast("প্রিন্ট খোলা যায়নি")}},80)}
 addEventListener("beforeprint",()=>{const r=window.__mtPR;if(!r)return;const cur=$("printRoot");if(cur!==r){if(cur)cur.remove();document.body.appendChild(r);document.body.classList.add("printing")}});
 addEventListener("afterprint",()=>{window.__mtPR=null});
+// ---- v28: self-made PDF / image export for mock-test results ----
+const FB='"Anek Bangla","Noto Sans Bengali","Noto Naskh Arabic","Amiri",sans-serif',FA='"Noto Naskh Arabic","Amiri","Anek Bangla","Noto Sans Bengali",serif';
+const plain=h=>{const d=document.createElement("div");d.innerHTML=String(h).replace(/<(img|button)[^>]*>(.*?<\/button>)?/g," ").replace(/<[^>]+>/g," ");d.querySelectorAll("img,button,.btn").forEach(e=>e.remove());return d.textContent.replace(/\s+/g," ").trim()};
+async function fontsReady(){try{await Promise.all([`700 30px "Anek Bangla"`,`400 30px "Anek Bangla"`,`400 30px "Noto Naskh Arabic"`,`700 30px "Noto Naskh Arabic"`,`400 30px "Noto Sans Bengali"`].map(f=>document.fonts.load(f,"আবক فَعَلَ")));await document.fonts.ready}catch(e){}}
+function rr(c,x,y,w,h,r,fill,stroke){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=2;c.stroke()}}
+function buildPages(){
+  const W=1240,H=1754,M=70,Q=MT.Q,{c,p,secs}=MT.res,[ga,gb]=grade(p),pages=[];let cv,x,y;
+  const date=new Date().toLocaleDateString("bn-BD");
+  const T=(s,X,Y,o={})=>{x.font=`${o.w||400} ${o.s||26}px ${o.ar?FA:FB}`;x.fillStyle=o.c||"#1b1b1b";x.textAlign=o.al||"left";x.direction=o.rtl?"rtl":"ltr";x.fillText(s,X,Y);x.direction="ltr"};
+  const wrap=(s,X,Y,maxW,o={})=>{x.font=`${o.w||400} ${o.s||24}px ${o.ar?FA:FB}`;const ws=String(s).split(" ");let line="",n=0;const lh=o.lh||(o.s||24)*1.55;
+    ws.forEach(w=>{const t=line?line+" "+w:w;if(x.measureText(t).width>maxW&&line){x.fillStyle=o.c||"#1b1b1b";x.textAlign="left";x.fillText(line,X,Y+n*lh);n++;line=w}else line=t});
+    if(line){x.fillStyle=o.c||"#1b1b1b";x.textAlign="left";x.fillText(line,X,Y+n*lh);n++}return n*lh};
+  const measure=(s,maxW,o={})=>{x.font=`${o.w||400} ${o.s||24}px ${o.ar?FA:FB}`;let line="",n=0;String(s).split(" ").forEach(w=>{const t=line?line+" "+w:w;if(x.measureText(t).width>maxW&&line){n++;line=w}else line=t});return (n+1)*(o.lh||(o.s||24)*1.55)};
+  const newPage=()=>{cv=document.createElement("canvas");cv.width=W;cv.height=H;x=cv.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,W,H);
+    x.fillStyle="#2E6B5E";x.fillRect(0,0,W,96);x.fillStyle="#C8A24A";x.fillRect(0,96,W,5);
+    T("Arabic Verb Lab · মক টেস্ট — ফলাফল",M,60,{s:34,w:700,c:"#fff"});T("শরীফুল ইসলাম সজীব",W-M,60,{s:24,c:"#fff",al:"right"});
+    pages.push(cv);y=150};
+  const need=h=>{if(y+h>H-90)newPage()};
+  newPage();
+  T("শিক্ষার্থীর নাম: ...............................................",M,y,{s:26});T("তারিখ: "+date,W-M,y,{s:26,al:"right"});y+=46;
+  wrap("বিষয়: "+(MT.name||"")+" · প্রশ্নের ধরন: "+MT.types.map(t=>TYN[t]||t).join("، "),M,y,W-2*M,{s:22,c:"#555"});y+=measure("বিষয়: "+(MT.name||"")+" · প্রশ্নের ধরন: "+MT.types.map(t=>TYN[t]||t).join("، "),W-2*M,{s:22})+14;
+  // score box
+  rr(x,M,y,W-2*M,230,28,"#1f4d43");x.beginPath();x.lineWidth=22;x.strokeStyle="rgba(255,255,255,.2)";x.arc(M+150,y+115,80,0,Math.PI*2);x.stroke();
+  x.beginPath();x.strokeStyle="#C8A24A";x.arc(M+150,y+115,80,-Math.PI/2,-Math.PI/2+Math.PI*2*p/100);x.stroke();
+  T(BNd(p)+"%",M+150,y+130,{s:46,w:700,c:"#fff",al:"center"});
+  T(ga,W-M-40,y+95,{s:56,w:700,c:"#fff",ar:1,rtl:1,al:"right"});T(gb,W-M-40,y+160,{s:28,c:"#fff",al:"right"});
+  T(`সঠিক ${BNd(c)} / ${BNd(Q.length)}`,W-M-40,y+205,{s:24,c:"#d8efe6",al:"right"});y+=260;
+  const skip=MT.ans.filter(a=>a==null||a==="").length,st=[[Q.length,"মোট প্রশ্ন","#1b1b1b"],[c,"সঠিক","#2e8b57"],[Q.length-c-skip,"ভুল","#c0392b"],[skip,"উত্তর নেই","#555"]];
+  const bw=(W-2*M-30)/4;st.forEach(([n,l,col],k)=>{const bx=M+k*(bw+10);rr(x,bx,y,bw,110,18,"#EAF4F0");T(BNd(n),bx+bw/2,y+55,{s:42,w:700,c:col,al:"center"});T(l,bx+bw/2,y+92,{s:22,al:"center",c:"#444"})});y+=130;
+  T(`সময় লেগেছে: ${fmt(secs)}${secs>=60?" (মিনিট:সেকেন্ড)":" সেকেন্ড"} · গড়ে প্রতি প্রশ্নে ${BNd(Math.round(secs/Q.length))} সেকেন্ড`,M,y+10,{s:24,c:"#444"});y+=50;
+  const byT={},byB={};Q.forEach((q,k)=>{const ok=MT.ans[k]!=null&&q.ans.includes(MT.ans[k]);const t=byT[q.type]=byT[q.type]||[0,0];t[1]++;if(ok)t[0]++;const bb=byB[q.v.b]=byB[q.v.b]||[0,0];bb[1]++;if(ok)bb[0]++});
+  const bars=(title,map,lab)=>{need(80);T(title,M,y+20,{s:30,w:700,c:"#1f4d43"});y+=50;
+    Object.entries(map).sort((a,b)=>a[1][0]/a[1][1]-b[1][0]/b[1][1]).forEach(([k,[ok,n]])=>{need(44);const pc=Math.round(ok/n*100),col=pc>=80?"#2e8b57":pc>=50?"#C8A24A":"#c0392b";
+      T(lab(k),M,y+24,{s:24});rr(x,M+400,y+8,W-2*M-520,20,10,"#eceff0");if(pc)rr(x,M+400,y+8,Math.max(20,(W-2*M-520)*pc/100),20,10,col);T(`${BNd(ok)}/${BNd(n)}`,W-M,y+26,{s:24,al:"right"});y+=42});y+=16};
+  bars("🧩 প্রশ্নের ধরন অনুযায়ী",byT,k=>TYN[k]||k);bars("📚 বাব অনুযায়ী (দুর্বলটি উপরে)",byB,k=>BABS[k]?BABS[k].bn:k);
+  need(80);T("📋 উত্তর পর্যালোচনা",M,y+20,{s:30,w:700,c:"#1f4d43"});y+=50;
+  Q.forEach((q,k)=>{const a=MT.ans[k],ok=a!=null&&a!==""&&q.ans.includes(a);
+    const l1=`${BNd(k+1)}. ${plain(q.html)}`,l2=(ok?"":"আপনার উত্তর: "+(a==null||a===""?"— (উত্তর দেননি)":a)+"  ·  ")+"সঠিক: "+q.ans[0],l3=`${q.v.p} – ${q.v.u} = ${q.v.bn}`;
+    const tw=W-2*M-60,h=measure(l1,tw,{s:25})+measure(l2,tw,{s:23})+measure(l3,tw,{s:21})+24;need(h);
+    rr(x,M,y,W-2*M,h,14,ok?"#f1f8f4":"#fdf1ef");T(ok?"✓":"✗",M+16,y+36,{s:32,w:700,c:ok?"#2e8b57":"#c0392b"});
+    let yy=y+34;yy+=wrap(l1,M+52,yy,tw,{s:25,w:700});yy+=wrap(l2,M+52,yy,tw,{s:23,c:ok?"#2e8b57":"#9b2f1f"});wrap(l3,M+52,yy,tw,{s:21,c:"#555"});y+=h+10});
+  pages.forEach((pg,i)=>{const cx=pg.getContext("2d");cx.font=`400 20px ${FB}`;cx.fillStyle="#888";cx.textAlign="center";cx.fillText(`Arabic Verb Lab · শরীফুল ইসলাম সজীব · পৃষ্ঠা ${BNd(i+1)}/${BNd(pages.length)}`,W/2,H-40)});
+  return pages}
+function pdfBytes(pages){const enc=new TextEncoder(),parts=[],offs=[];let len=0;const put=b=>{if(typeof b==="string")b=enc.encode(b);parts.push(b);len+=b.length};
+  const n=pages.length,kids=[];put("%PDF-1.4\n");
+  const obj=(id,head,stream)=>{offs[id]=len;put(`${id} 0 obj\n`+head);if(stream){put("stream\n");put(stream);put("\nendstream")}put("\nendobj\n")};
+  obj(1,"<< /Type /Catalog /Pages 2 0 R >>");for(let i=0;i<n;i++)kids.push(`${3+i*3} 0 R`);
+  obj(2,`<< /Type /Pages /Count ${n} /Kids [${kids.join(" ")}] >>`);
+  pages.forEach((cv,i)=>{const b=atob(cv.toDataURL("image/jpeg",0.88).split(",")[1]),jp=new Uint8Array(b.length);for(let k=0;k<b.length;k++)jp[k]=b.charCodeAt(k);
+    const pid=3+i*3,cid=pid+1,iid=pid+2,cs=enc.encode("q 595.28 0 0 841.89 0 0 cm /Im0 Do Q");
+    obj(pid,`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${iid} 0 R >> >> /Contents ${cid} 0 R >>`);
+    obj(cid,`<< /Length ${cs.length} >>\n`,cs);
+    obj(iid,`<< /Type /XObject /Subtype /Image /Width ${cv.width} /Height ${cv.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jp.length} >>\n`,jp)});
+  const tot=3+n*3,xo=len;let xr=`xref\n0 ${tot}\n0000000000 65535 f \n`;for(let i=1;i<tot;i++)xr+=String(offs[i]).padStart(10,"0")+" 00000 n \n";
+  put(xr+`trailer\n<< /Size ${tot} /Root 1 0 R >>\nstartxref\n${xo}\n%%EOF\n`);
+  const out=new Uint8Array(len);let o=0;parts.forEach(b=>{out.set(b,o);o+=b.length});return out}
+const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+function b64(u8){let s="";for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)}
+async function deliver(u8,name,mime,share){const A=window.AndroidBridge;
+  if(A){try{if(share&&A.shareFile){A.shareFile(name,b64(u8),mime);return}const r=A.saveFile(name,b64(u8),mime);if(r==="perm")toast("ফাইল রাখার অনুমতি দিন, তারপর আবার চাপুন");else if(r)toast("সংরক্ষণ করা যায়নি");}catch(e){toast("সংরক্ষণ করা যায়নি")}return}
+  const file=new File([u8],name,{type:mime});
+  if((share||isIOS())&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});return}catch(e){if(e&&e.name==="AbortError")return}}
+  const url=URL.createObjectURL(file);const a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  toast("⬇️ ডাউনলোড হয়েছে: "+name);setTimeout(()=>URL.revokeObjectURL(url),60000)}
+const stamp=()=>{const d=new Date(),z=n=>String(n).padStart(2,"0");return `${d.getFullYear()}${z(d.getMonth()+1)}${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}`};
+async function exportRes(kind){if(!MT||!MT.res)return;toast("⏳ তৈরি হচ্ছে…");await fontsReady();
+  try{const pages=buildPages();
+    if(kind==="img"){const b=atob(pages[0].toDataURL("image/png").split(",")[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);await deliver(u,`MockTest-Result-${stamp()}.png`,"image/png",false);return}
+    await deliver(pdfBytes(pages),`MockTest-Result-${stamp()}.pdf`,"application/pdf",kind==="share")}catch(e){console.error(e);toast("দুঃখিত, তৈরি করা যায়নি")}}
+window.__mtExport=exportRes;
 function close(){clearInterval(mtT);MT=null;const o=$("mtOv");if(o)o.hidden=true;document.documentElement.classList.remove("cbLock");try{stopSpeak()}catch(e){}try{renderHome()}catch(e){}}
 document.addEventListener("click",e=>{const o=e.target.closest("#mtOv");if(!o||!MT)return;
   const op=e.target.closest(".mtO");
@@ -5680,7 +5750,7 @@ document.addEventListener("click",e=>{const o=e.target.closest("#mtOv");if(!o||!
   if(k==="rw"){const W=[...new Set(MT.Q.filter((q,i)=>!(MT.ans[i]!=null&&q.ans.includes(MT.ans[i]))).map(q=>VI.get(q.v)))];const n=Math.max(10,Math.min(W.length*2,MT.Q.length));startMT(W,n,MT.types,MT.tm,MT.mode,"ভুলগুলোর পুনঃপরীক্ষা");return}
   if(k==="again"){startMT(MT.L,MT.Q.length,MT.types,MT.tm,MT.mode,MT.name);return}
   if(k==="fc"){const W=[...new Set(MT.Q.filter((q,i)=>!(MT.ans[i]!=null&&q.ans.includes(MT.ans[i]))).map(q=>VI.get(q.v)))];close();openFC(W);return}
-  if(k==="pr"){mtPrint();return}
+  if(k==="pr"){mtPrint();return}if(k==="pdf"||k==="img"||k==="share"){exportRes(k);return}
   if(k==="set"){close();openMT();return}
 });
 document.addEventListener("keydown",e=>{if(!MT||MT.done||$("mtOv").hidden)return;const n=+e.key;if(n>=1&&n<=4){const b=document.querySelectorAll("#mtOv .mtO")[n-1];if(b)b.click()}else if(e.key==="Enter"||e.key==="ArrowLeft"){const b=document.querySelector('#mtOv [data-mt="n"]');if(b&&!b.disabled)b.click()}});
