@@ -308,8 +308,9 @@ html.lite .h-pics{display:none!important}
  var pref=null;try{pref=localStorage.getItem("vlablite")}catch(e){}
  if(pref==="1"||(pref!=="0"&&low))document.documentElement.classList.add("lite");}catch(e){}
  // ছবি দেরিতে লোড — স্ক্রলে যখন দরকার তখন
- function lz(r){(r.querySelectorAll?r.querySelectorAll("img:not([loading])"):[]).forEach(function(i){i.loading="lazy";i.decoding="async"})}
- try{new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1){if(x.tagName==="IMG"&&!x.loading){x.loading="lazy";x.decoding="async"}else lz(x)}})})}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+ function fix(i){i.decoding="async";if(!i.hasAttribute("loading")&&i.closest&&i.closest("#all"))i.loading="lazy"}
+ function lz(r){(r.querySelectorAll?r.querySelectorAll("img"):[]).forEach(fix)}
+ try{new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1){if(x.tagName==="IMG")fix(x);else lz(x)}})})}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
  document.addEventListener("DOMContentLoaded",function(){lz(document)});
 })();
 </script>
@@ -2329,6 +2330,35 @@ try{(function(){var _ra=renderAll,key="";renderAll=function(){var k=ch+"|"+group
  document.getElementById("abPr").onclick=function(){try{window.print()}catch(e){}};
  var ch=q.get("ch"),card=q.get("card");
  if(ch!=null&&ch!==""){var m={bdch:/^\d+$/.test(ch)?+ch:ch};if(card!=null&&card!=="")m.card=+card;setTimeout(function(){window.postMessage(m,"*")},30)}
+})();
+</script>
+<style id="perf-v2">
+/* দ্রুত স্ক্রল ও চাপ: সবার জন্য হালকা রেন্ডারিং */
+html{touch-action:manipulation;-webkit-tap-highlight-color:transparent;background:#f7f5ff}
+html body{background:#f7f5ff!important;background-image:none!important;background-attachment:scroll!important}
+html #bg{display:none!important}
+html *,html *:before,html *:after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html .pic img,html .h-pics img{filter:none!important;animation:none!important;will-change:auto!important}
+html #fx{display:none}
+html.fxon #fx{display:block}
+html button,html .tile,html .btn{touch-action:manipulation}
+</style>
+<script id="perf-v2-js">
+(function(){
+ // ভারী ছায়া হালকা করা ও সাজসজ্জার অবিরাম নড়াচড়া বন্ধ — নকশা একই থাকে
+ var KEEP=/^(pulse|blink)$/;
+ function lighten(v){return v.replace(/(-?\d*\.?\d+)px\s+(-?\d*\.?\d+)px\s+(\d*\.?\d+)px/g,function(m,x,y,b){x=+x;y=+y;b=+b;if(b<=8)return m;return Math.max(-3,Math.min(3,x))+"px "+Math.max(-4,Math.min(4,y))+"px "+Math.min(8,b)+"px"})}
+ function walk(rules){for(var i=0;i<rules.length;i++){var r=rules[i];if(r.cssRules&&!r.style){try{walk(r.cssRules)}catch(e){}continue}var st=r.style;if(!st)continue;
+   var bs=st.getPropertyValue("box-shadow");if(bs&&/px/.test(bs)){var nv=lighten(bs);if(nv!==bs)st.setProperty("box-shadow",nv,st.getPropertyPriority("box-shadow"))}
+   var an=st.getPropertyValue("animation-iteration-count"),nm=st.getPropertyValue("animation-name")||"";
+   if(an==="infinite"&&!KEEP.test(nm.trim()))st.setProperty("animation","none","important")}}
+ function run(){for(var k=0;k<document.styleSheets.length;k++){try{walk(document.styleSheets[k].cssRules)}catch(e){}}}
+ run();document.addEventListener("DOMContentLoaded",run);
+ // কনফেটির ক্যানভাস শুধু দরকারের সময় দেখা যায়
+ try{var _cf=confetti;confetti=function(){document.documentElement.classList.add("fxon");var r=_cf.apply(this,arguments);
+   (function w(){if(typeof fxOn!=="undefined"&&fxOn)requestAnimationFrame(w);else setTimeout(function(){if(!(typeof fxOn!=="undefined"&&fxOn))document.documentElement.classList.remove("fxon")},100)})();return r}}catch(e){}
+ // প্রথম চাপেই শব্দ-ইঞ্জিন তৈরি, যাতে পরের চাপে দেরি না হয়
+ addEventListener("pointerdown",function once(){removeEventListener("pointerdown",once,true);try{ac()}catch(e){}},true);
 })();
 </script>
 </body>
