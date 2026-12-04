@@ -2381,7 +2381,7 @@ function renderHome(){
       return `<div class="tcard" style="--c:${T.c}"><button class="tchd" data-b="${300+t*25}"><span class="ic">${T.ic}</span><div><b>${T.bn} <span class="ar">(${T.ar})</span></b><div class="ct">${T.d} · ${BN(n)}টি ফে'ল · তা'লীলের নিয়মসহ</div></div></button>
        <div class="tbchips">${bs.map(([x,c])=>`<button class="chip" data-b="${300+t*25+x}" title="${BABS[x].bn}">${BABS[x].key.split(" ")[0]} <small>${BN(c)}</small></button>`).join("")}</div></div>`}).join("")+`</div>`+
    `<div class="hpg" data-pg="lessons">${lsnPg}${bdLessonsHTML()}</div>`+
-   `<div class="hpg" data-pg="tools">`+`<div class="sech">🎯 অনুশীলন কেন্দ্র · مَرْكَزُ التَّدْرِيبِ</div><div class="training-grid">${[["practice","অনুশীলন","🎯"],["persons","দামীর ও রূপ","👥"],["games","খেলা","🎮"],["oral","মুখে বলি","🗣️"]].map(([k,t,ic])=>`<button class="qtile" data-training="${k}"><i>${ic}</i><b>${t}</b></button>`).join("")}</div><div class="training-scope"><label for="trainingScope">অনুশীলনের বিষয় নির্বাচন করুন</label><select id="trainingScope"><option value="99">সব ফে'ল</option>${[...gM,...gZ,...gR].map(b=>`<option value="${b}">${BABS[b].bn}</option>`).join("")}${VT.map((T,t)=>VERBS.some(v=>vTypes(v).includes(t))?`<option value="${300+t*25}">${T.bn}</option>`:"").join("")}</select></div><div class="sech">অন্যান্য সরঞ্জাম</div>
+   `<div class="hpg" data-pg="tools">`+`<div class="sech">🎯 অনুশীলন কেন্দ্র · مَرْكَزُ التَّدْرِيبِ</div><div class="training-grid">${[["practice","অনুশীলন","🎯"],["persons","দামীর ও রূপ","👥"],["games","খেলা","🎮"],["oral","মুখে বলি","🗣️"]].map(([k,t,ic])=>`<button class="qtile" data-training="${k}"><i>${ic}</i><b>${t}</b></button>`).join("")}</div><div class="training-scope"><label for="trainingScope">অনুশীলনের বিষয় নির্বাচন করুন</label><select id="trainingScope"><option value="99">সব ফে'ল</option><option value="94">✅ একাধিক বাব বাছাই করুন…</option>${[...gM,...gZ,...gR].map(b=>`<option value="${b}">${BABS[b].bn}</option>`).join("")}${VT.map((T,t)=>VERBS.some(v=>vTypes(v).includes(t))?`<option value="${300+t*25}">${T.bn}</option>`:"").join("")}</select><div id="tsCB" hidden>${babChips()}</div></div><div class="sech">অন্যান্য সরঞ্জাম</div>
      <button class="bcard wide" style="--c:#C8A24A" data-b="99"><span class="ic">🎲</span><div><b>মিশ্র চ্যালেঞ্জ — সব বাব একসাথে${PREF.lang==="bnen"?" · Mixed Challenge":""}</b><div class="ct">${BNd(VERBS.length)}টি ফে'ল · “কোন বাব?” খেলা · স্পিড রাউন্ড · পুরো রিভিশন</div></div></button>
      <button class="bcard wide" style="--c:#a8741a" data-bdopen=""><span class="ic">📒</span><div><b>ছবি দেখে আরবি শিখি</b><div class="ct">১০টি অধ্যায় · ৩০০+ ছবি · তিন লাইনের বাক্য · আরবি উচ্চারণ · Say It! · খেলা ও কুইজ · নমুনা পরীক্ষা ও সার্টিফিকেট</div></div></button>
      <button class="bcard wide" style="--c:#2E6B5E" data-b="97"><span class="ic">🧩</span><div><b>হরকত ছাড়া অনুশীলন — সব বাব</b><div class="ct">হরকতবিহীন ফে'ল দেখে বাব, সঠিক হরকত, রূপ, সিগাহ ও বহছ চেনা · প্রতিবার নতুন ধরন</div></div></button>
@@ -2421,7 +2421,8 @@ function openBab(b, mode){
   if(b<=20){const B=BABS[b];
     $("babHead").innerHTML=`<div class="pat ar">${B.pat.map((w,i)=>ainMark(w,["p","u","a"][i])).join(" – ")}${B.ms?` <small style="font-size:.6em">· ${B.ms}</small>`:""}</div>
      <div class="inf"><h2>${b}. ${B.bn} <span class="ar">(${B.key})</span></h2><p>🔑 ${B.v}. ${B.tip}</p><p>📘 ${BNd(list.length)}টি ফে'ল · ${MUJ.includes(b)?"সুলাসি মুজাররাদ":RUB.includes(b)?"রুবাঈ":"সুলাসি মাযীদ ফীহ"}</p></div>${PREF.easyx?easyBab(b):""}`;
-  }else if(b===96)$("babHead").innerHTML=`<div class="pat ar">مَا أُحِبُّ مُرَاجَعَتَهُ</div><div class="inf"><h2>⭐ প্রিয় তালিকা</h2><p>আপনার রাখা ${BNd(list.length)}টি ফে'ল — শিখুন, অনুশীলন করুন। আরও ফে’ল যোগ করতে তার শেখার পাতায় ☆ চাপুন।</p></div>`;
+  }else if(b===94)$("babHead").innerHTML=`<div class="pat ar">أَبْوَابٌ مُخْتَارَةٌ</div><div class="inf"><h2>✅ আপনার বাছাই করা বাব</h2><p>${cbNames()} · ${BNd(list.length)}টি ফে'ল — শুধু এগুলো দিয়েই শিখুন, অনুশীলন ও খেলা।</p></div>`;
+  else if(b===96)$("babHead").innerHTML=`<div class="pat ar">مَا أُحِبُّ مُرَاجَعَتَهُ</div><div class="inf"><h2>⭐ প্রিয় তালিকা</h2><p>আপনার রাখা ${BNd(list.length)}টি ফে'ল — শিখুন, অনুশীলন করুন। আরও ফে’ল যোগ করতে তার শেখার পাতায় ☆ চাপুন।</p></div>`;
   else if(b===95)$("babHead").innerHTML=`<div class="pat ar">تَكْرَارُ الْمُرَاجَعَةِ</div><div class="inf"><h2>🔁 আজকের রিভিশন</h2><p>যেসব ফে'ল ভুলে যাওয়ার সময় হয়েছে (${String(list.length).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[d])}টি)। সঠিক উত্তর দিলে ফে'লটি পরে আরও দেরিতে আসবে (১ → ২ → ৪ → ৭ → ১৫ → ৩০ → ৬০ দিন); ভুল হলে আবার শুরু থেকে।</p></div>`;
   else if(b===98)$("babHead").innerHTML=`<div class="pat ar">تَعَلَّمْ مِنْ أَخْطَائِكَ</div><div class="inf"><h2>📕 ভুলের খাতা</h2><p>যেসব ফে'লে আপনি ভুল করেছেন (${BNd(list.length)}টি)। সঠিক উত্তর দিতে থাকলে ফে’লটি একসময় এই তালিকা থেকে সরে যাবে।</p></div>`;
   else if(isT(b)){const T=VT[tOf(b)],bb=tbOf(b);document.documentElement.style.setProperty("--c",T.c);document.documentElement.style.setProperty("--cl",T.cl);
@@ -2438,7 +2439,7 @@ function openBab(b, mode){
 const TABEN={learn:"Learn",practice:"Practice",persons:"Persons",table:"Table",bahth:"Bahth & Sigha",games:"Games",oral:"Say it"};
 function renderTabs(){$("tabs").innerHTML=TABS.filter(([k])=>detailMode?["learn","bahth",...(trainingMode?["practice"]:[])].includes(k):trainingMode||["learn","table","bahth"].includes(k)).map(([k,t])=>`<button class="tab ${k===tab?"on":""}" data-t="${k}" aria-pressed="${k===tab}">${t}${PREF.lang==="bnen"?`<small class="ten">${TABEN[k]}</small>`:""}</button>`).join("");
   $("tabs").querySelectorAll(".tab").forEach(b=>b.onclick=()=>{sfx("pop");stopSpeak();stopTimer();tab=b.dataset.t;renderTabs();render()})}
-function babList(b){if(b===95){const L=srsDue();return L.length?L:VERBS.map((v,i)=>i).filter(i=>SRS[srsKey(VERBS[i])])}if(b===96)return VERBS.map((v,i)=>i).filter(i=>isFav(VERBS[i]));if(b===98){const ks=Object.keys(S.miss||{}).map(Number).filter(i=>VERBS[i]);return ks.length?ks:VERBS.map((v,i)=>i)}if(b>=20000)return VERBS.map((v,i)=>i).filter(i=>Math.floor(i/50)===b-20000);if(b>=9000)return VERBS.map((v,i)=>i).filter(i=>(VERBS[i].bl||[]).includes(b-9000));if(b>=1000)return VERBS.map((v,i)=>i).filter(i=>(VERBS[i].ml||[]).includes(b));if(isT(b)){const T=tOf(b),bb=tbOf(b);return VERBS.map((v,i)=>i).filter(i=>vTypes(VERBS[i]).includes(T)&&(!bb||VERBS[i].b===bb)).sort((x,y)=>VERBS[x].b-VERBS[y].b)}return VERBS.map((v,i)=>i).filter(i=>b>20||VERBS[i].b===b)}
+function babList(b){if(b===94){const S2=new Set(cbSel());return VERBS.map((v,i)=>i).filter(i=>S2.has(VERBS[i].b))}if(b===95){const L=srsDue();return L.length?L:VERBS.map((v,i)=>i).filter(i=>SRS[srsKey(VERBS[i])])}if(b===96)return VERBS.map((v,i)=>i).filter(i=>isFav(VERBS[i]));if(b===98){const ks=Object.keys(S.miss||{}).map(Number).filter(i=>VERBS[i]);return ks.length?ks:VERBS.map((v,i)=>i)}if(b>=20000)return VERBS.map((v,i)=>i).filter(i=>Math.floor(i/50)===b-20000);if(b>=9000)return VERBS.map((v,i)=>i).filter(i=>(VERBS[i].bl||[]).includes(b-9000));if(b>=1000)return VERBS.map((v,i)=>i).filter(i=>(VERBS[i].ml||[]).includes(b));if(isT(b)){const T=tOf(b),bb=tbOf(b);return VERBS.map((v,i)=>i).filter(i=>vTypes(VERBS[i]).includes(T)&&(!bb||VERBS[i].b===bb)).sort((x,y)=>VERBS[x].b-VERBS[y].b)}return VERBS.map((v,i)=>i).filter(i=>b>20||VERBS[i].b===b)}
 function render(){({learn:rLearn,practice:rArena,persons:rPersons,table:rTable,bahth:rBahth,games:rGames,oral:rOral})[tab]()}
 
 // ---------- LEARN ----------
@@ -2781,7 +2782,7 @@ function rArena(){
   nextTask();
 }
 function arenaHead(){
-  return `<div class="ahead"><span class="ascope">${bab===95?"🔁 আজকের রিভিশন":bab===96?"⭐ প্রিয় তালিকা":bab===98?"📕 ভুলের খাতা":bab>=20000?"📙 "+LSN(bab):bab>=9000?"📒 "+LSN(bab):bab>=1000?"📗 "+LSN(bab):isT(bab)?VT[tOf(bab)].ic+" "+VT[tOf(bab)].bn+(tbOf(bab)?" · "+BABS[tbOf(bab)].bn:""):bab>20?"🎲 সব বাব":"📘 "+BABS[bab].bn}</span>
+  return `<div class="ahead"><span class="ascope">${bab===95?"🔁 আজকের রিভিশন":bab===96?"⭐ প্রিয় তালিকা":bab===98?"📕 ভুলের খাতা":bab>=20000?"📙 "+LSN(bab):bab>=9000?"📒 "+LSN(bab):bab>=1000?"📗 "+LSN(bab):isT(bab)?VT[tOf(bab)].ic+" "+VT[tOf(bab)].bn+(tbOf(bab)?" · "+BABS[tbOf(bab)].bn:""):bab===94?"✅ "+cbNames():bab>20?"🎲 সব বাব":"📘 "+BABS[bab].bn}</span>
    <button class="chip ${NOH?"on":""}" id="nohBtn">${NOH?"✅":"⬜"} হরকত ছাড়া</button>
    <span class="dots">${[...Array(AR.total)].map((_,k)=>`<i class="${k<AR.hist.length?(AR.hist[k]?"g":"r"):k===AR.n?"c":""}"></i>`).join("")}</span>
    <span class="score">⭐ ${AR.score}</span>${AR.streak>=3?`<span class="score">🔥 ${AR.streak}</span>`:""}</div>`;
@@ -3850,17 +3851,30 @@ function tmEnd(){
 }
 
 // ---------- WORKSHEETS ----------
-const WST=[["sila","সিলাহ: সঠিক হরফে জার বসান"],["sag","সরফে সগীর পূরণ (মাদ্বী দেখে বাকি রূপ)"],["mean","অর্থ লিখুন"],["bab","বাব চিহ্নিত করুন"],["noh","হরকত দিন (হরকতবিহীন ফে'ল)"],["sigha","ছক পূরণ: ১৪ সিগাহ"],["iden","রূপ বিশ্লেষণ: বহছ ও সিগাহ লিখুন"],["tr","বাংলা → আরবি"],["obj","যুক্ত দামীর"],["tal","ই'লাল: আসল থেকে প্রচলিত রূপ"]];
+let CB=new Set();try{CB=new Set(JSON.parse(localStorage.getItem("vlabcb")||"[]"))}catch(e){}
+function saveCB(){try{localStorage.setItem("vlabcb",JSON.stringify([...CB]))}catch(e){}}
+function cbAvail(){return [...new Set(VERBS.map(v=>v.b))].filter(b=>b>0&&b<=20&&BABS[b]).sort((a,b)=>a-b)}
+function cbSel(){const av=cbAvail();return [...CB].filter(b=>av.includes(b)).sort((a,b)=>a-b)}
+function cbNames(){return cbSel().map(b=>BABS[b].bn.replace("বাবে ","")).join(" + ")}
+function cbCount(){const S2=new Set(cbSel());return VERBS.filter(v=>S2.has(v.b)).length}
+function babChips(){return `<div class="cbBox"><div class="cbT">✅ যে বাবগুলো পড়েছেন সেগুলোতে চাপুন — একাধিক বাছাই করা যায়</div><div class="cbC">${cbAvail().map(b=>`<button type="button" class="chip cbB ${CB.has(b)?"on":""}" data-cb="${b}"><span class="ar">${BABS[b].key.split(" ")[0]}</span> ${BABS[b].bn.replace("বাবে ","")}</button>`).join("")}</div><div class="cbF"><button type="button" class="chip cbAll">সব বাছাই</button><button type="button" class="chip cbNone">সব মুছুন</button><span class="cbN">${cbInfo()}</span></div></div>`}
+function cbInfo(){const n=cbSel().length;return n?`${BNd(n)}টি বাব · ${BNd(cbCount())}টি ফে'ল`:"এখনো কোনো বাব বাছাই হয়নি"}
+document.addEventListener("click",e=>{const box=e.target.closest(".cbBox");if(!box)return;const b=e.target.closest(".cbB"),al=e.target.closest(".cbAll"),no=e.target.closest(".cbNone");if(!b&&!al&&!no)return;e.preventDefault();
+ if(b){const k=+b.dataset.cb;CB.has(k)?CB.delete(k):CB.add(k)}else if(al)cbAvail().forEach(k=>CB.add(k));else cbAvail().forEach(k=>CB.delete(k));
+ saveCB();try{sfx("pop")}catch(x){}document.querySelectorAll(".cbBox").forEach(bx=>{bx.querySelectorAll(".cbB").forEach(x=>x.classList.toggle("on",CB.has(+x.dataset.cb)));const n=bx.querySelector(".cbN");if(n)n.textContent=cbInfo()})});
+document.addEventListener("change",e=>{if(e.target.id==="trainingScope"){const p=document.getElementById("tsCB");if(p)p.hidden=e.target.value!=="94"}if(e.target.id==="wsScope"){const p=document.getElementById("wsCB");if(p)p.hidden=e.target.value!=="c"}});
+const WST=[["r_tab","📋 পড়ার শিট: পূর্ণ ছক — মাদ্বী, মুদ্বারি, মাসদার, আমর, নাহি ও অর্থ (বাছাই করা সব ফে'ল)"],["r_mean","📖 পড়ার শিট: শব্দার্থ তালিকা — ফে'ল ও অর্থ (সব ফে'ল)"],["r_gar","📜 পড়ার শিট: গারদান — মাদ্বী ও মুদ্বারির ১৪ সিগাহ"],["sila","সিলাহ: সঠিক হরফে জার বসান"],["sag","সরফে সগীর পূরণ (মাদ্বী দেখে বাকি রূপ)"],["mean","অর্থ লিখুন"],["bab","বাব চিহ্নিত করুন"],["noh","হরকত দিন (হরকতবিহীন ফে'ল)"],["sigha","ছক পূরণ: ১৪ সিগাহ"],["iden","রূপ বিশ্লেষণ: বহছ ও সিগাহ লিখুন"],["tr","বাংলা → আরবি"],["obj","যুক্ত দামীর"],["tal","ই'লাল: আসল থেকে প্রচলিত রূপ"]];
+let WSCOPE="";
 function wsSetup(){
   modal(`<h3>🖨️ ওয়ার্কশিট তৈরি</h3>
-   <p><b>বাব:</b> <select id="wsScope"><option value="99">সব বাব</option><option value="m">মুজাররাদ</option><option value="z">মাযীদ ও রুবাঈ</option>${BABS.slice(1).map((B,k)=>VERBS.some(v=>v.b===k+1)?`<option value="${k+1}">${k+1}. ${B.bn} — ${B.key}</option>`:"").join("")}${Object.keys(S.miss).length?`<option value="98">📕 আমার ভুলের খাতা</option>`:""}</select></p>
-   <p><b>প্রতি অংশে প্রশ্ন:</b> ${[5,8,10].map(n=>`<button class="chip wsN ${n===8?"on":""}" data-n="${n}">${n}</button>`).join(" ")}</p>
-   <p><b>অংশসমূহ:</b><br>${WST.map(([k,t],i)=>`<label class="wsL"><input type="checkbox" class="wsC" value="${k}" ${i<6?"checked":""}> ${t}</label>`).join("")}</p>
+   <p><b>বাব:</b> <select id="wsScope"><option value="99">সব বাব</option><option value="c">✅ একাধিক বাব বাছাই করুন…</option><option value="m">মুজাররাদ</option><option value="z">মাযীদ ও রুবাঈ</option>${BABS.slice(1).map((B,k)=>VERBS.some(v=>v.b===k+1)?`<option value="${k+1}">${k+1}. ${B.bn} — ${B.key}</option>`:"").join("")}${Object.keys(S.miss).length?`<option value="98">📕 আমার ভুলের খাতা</option>`:""}</select></p><div id="wsCB" hidden>${babChips()}</div>
+   <p><b>প্রতি অংশে প্রশ্ন:</b> ${[5,8,10,15,20].map(n=>`<button class="chip wsN ${n===8?"on":""}" data-n="${n}">${BNd(n)}</button>`).join(" ")}</p>
+   <p><b>অংশসমূহ</b> <small>(যেকোনোটি, যতগুলো খুশি বাছাই করুন)</small><br><span class="wsSep">📚 পড়া ও রিভিশনের শিট (প্রশ্ন নয়)</span>${WST.map(([k,t],i)=>`<label class="wsL"><input type="checkbox" class="wsC" value="${k}" ${["sila","sag","mean","bab","noh","sigha"].includes(k)?"checked":""}> ${t}</label>${k==="r_gar"?`<div class="wsSep">✍️ প্রশ্ন / অনুশীলন অংশ</div>`:""}`).join("")}</p>
    <p><b>শিরোনাম:</b> <input id="wsTitle" value="আরবি ফে'ল অনুশীলন — ওয়ার্কশিট" style="width:100%;font:inherit;padding:6px;border-radius:8px;border:1px solid #ccc"></p>
    <label><input type="checkbox" id="wsKey" checked> উত্তরপত্র (আলাদা পৃষ্ঠায়)</label>
    <div class="ctrl"><button class="btn gold" id="wsGo">📄 তৈরি করুন</button></div>`,"wide");
   let N=8;document.querySelectorAll(".wsN").forEach(b=>b.onclick=()=>{N=+b.dataset.n;document.querySelectorAll(".wsN").forEach(x=>x.classList.toggle("on",x===b))});
-  $("wsGo").onclick=()=>{const sc=$("wsScope").value;const L=sc==="98"?Object.keys(S.miss).map(Number).map(i=>VERBS[i]).filter(Boolean):VERBS.filter(v=>sc==="99"||sc==="m"&&MUJ.includes(v.b)||sc==="z"&&!MUJ.includes(v.b)||+sc===v.b);
+  $("wsGo").onclick=()=>{const sc=$("wsScope").value;if(sc==="c"&&!cbSel().length){toast("আগে অন্তত একটি বাব বাছাই করুন");return}const CS=new Set(cbSel());const L=sc==="98"?Object.keys(S.miss).map(Number).map(i=>VERBS[i]).filter(Boolean):VERBS.filter(v=>sc==="99"||sc==="c"&&CS.has(v.b)||sc==="m"&&MUJ.includes(v.b)||sc==="z"&&!MUJ.includes(v.b)||+sc===v.b);WSCOPE=sc==="c"?cbNames():sc==="99"?"":sc==="m"?"সুলাসি মুজাররাদ":sc==="z"?"মাযীদ ও রুবাঈ":sc==="98"?"আমার ভুলের খাতা":(BABS[+sc]?BABS[+sc].bn:"");
     const parts=[...document.querySelectorAll(".wsC:checked")].map(x=>x.value);$("gmodal").hidden=true;wsBuild(L,parts,N,$("wsTitle").value,$("wsKey").checked)};
 }
 function wsBuild(L,parts,N,title,key){
@@ -3868,6 +3882,12 @@ function wsBuild(L,parts,N,title,key){
   const sec=(t,ins,qs,as)=>{if(!qs.length)return;no++;Q.push(`<section class="wsS"><h3>${no}. ${t}</h3><p class="wsI">${ins}</p>${qs}</section>`);A.push(`<section class="wsS"><h3>${no}. ${t}</h3>${as}</section>`)};
   const ol=(items)=>`<ol class="wsO">${items.join("")}</ol>`;
   for(const p of parts){
+    if(p==="r_tab"){const vs=[...L].sort((a,b)=>a.b-b.b);const g={};vs.forEach(v=>(g[v.b]=g[v.b]||[]).push(v));no++;
+      Q.push(`<section class="wsS wsRef"><h3>${no}. পূর্ণ ছক</h3>${Object.keys(g).map(b=>`<h4 class="wsBh">${BABS[b].bn} <span class="ar">(${BABS[b].key})</span> · ${BNd(g[b].length)}টি ফে'ল</h4><table class="wsT"><tr><th>#</th><th>মাদ্বী</th><th>মুদ্বারি</th><th>মাসদার</th><th>আমর</th><th>নাহি</th><th>অর্থ</th></tr>${g[b].map((v,i)=>`<tr><td>${BNd(i+1)}</td><td class="ar">${v.p}</td><td class="ar">${v.u}</td><td class="ar">${v.m||""}</td><td class="ar">${v.a||""}</td><td class="ar">${v.n||""}</td><td>${v.bn}</td></tr>`).join("")}</table>`).join("")}</section>`);continue}
+    if(p==="r_mean"){const vs=[...L].sort((a,b)=>a.b-b.b);no++;
+      Q.push(`<section class="wsS wsRef"><h3>${no}. শব্দার্থ তালিকা</h3><table class="wsT"><tr><th>#</th><th>ফে'ল</th><th>অর্থ</th><th>#</th><th>ফে'ল</th><th>অর্থ</th></tr>${Array.from({length:Math.ceil(vs.length/2)},(_,r)=>{const a=vs[r],b=vs[r+Math.ceil(vs.length/2)];const c=(v,k)=>v?`<td>${BNd(k+1)}</td><td class="ar">${v.p} – ${v.u}</td><td>${v.bn}</td>`:"<td></td><td></td><td></td>";return `<tr>${c(a,r)}${c(b,r+Math.ceil(vs.length/2))}</tr>`}).join("")}</table></section>`);continue}
+    if(p==="r_gar"){const vs=take(N);no++;
+      Q.push(`<section class="wsS wsRef"><h3>${no}. গারদান (১৪ সিগাহ)</h3>${vs.map(v=>{const F=allForms(v);return `<h4 class="wsBh"><span class="ar">${v.p} – ${v.u}</span> · ${v.bn} · ${BABS[v.b].bn}</h4><table class="wsT"><tr><th>সিগাহ</th><th>সর্বনাম</th><th>মাদ্বী</th><th>মুদ্বারি</th></tr>${PRN.map((p2,i)=>`<tr><td>${SIG[i][1]}</td><td class="ar">${p2}</td><td class="ar">${F.madi[i]}</td><td class="ar">${F.mud[i]}</td></tr>`).join("")}</table>`}).join("")}</section>`);continue}
     if(p==="sag"){const vs=take(N);sec("সরফে সগীর পূরণ করুন","মাদ্বী দেখে মুদ্বারি, মাসদার, ইসমে ফায়েল, আমর ও নাহি লিখুন।",
       `<table class="wsT"><tr><th>মাদ্বী</th><th>মুদ্বারি</th><th>মাসদার</th><th>ইসমে ফায়েল</th><th>আমর</th><th>নাহি</th></tr>${vs.map(v=>`<tr><td class="ar">${v.p}</td><td></td><td></td><td></td><td></td><td></td></tr>`).join("")}</table>`,
       `<table class="wsT"><tr><th>মাদ্বী</th><th>মুদ্বারি</th><th>মাসদার</th><th>ইসমে ফায়েল</th><th>আমর</th><th>নাহি</th></tr>${vs.map(v=>{const F=allForms(v);return `<tr><td class="ar">${v.p}</td><td class="ar">${v.u}</td><td class="ar">${v.m}</td><td class="ar">${F.fail[0]}</td><td class="ar">${v.a}</td><td class="ar">${v.n}</td></tr>`}).join("")}</table>`)}
@@ -3890,8 +3910,8 @@ function wsBuild(L,parts,N,title,key){
         ol(it.map(x=>`<li>${x.st.map((s2,j)=>`<span class="ar">${s2.s}</span>${j?` <small>(${QW[s2.r].t})</small>`:""}`).join(" → ")}</li>`)))}
   }
   if(!Q.length){toast("কমপক্ষে একটি অংশ বেছে নিন");return}
-  const hdr=`<div class="wsH"><h1>${title}</h1><div class="wsM"><span>নাম: ________________________</span><span>শ্রেণি/ব্যাচ: ____________</span><span>তারিখ: ____________</span><span>প্রাপ্ত নম্বর: ______</span></div><div class="wsBy">শরীফুল ইসলাম সজীব · Arabic Verb Lab</div></div>`;
-  const html=hdr+Q.join("")+(key?`<div class="wsKey"><h2>✅ উত্তরপত্র</h2>${A.join("")}</div>`:"");
+  const hdr=`<div class="wsH"><h1>${title}</h1><div class="wsM"><span>নাম: ________________________</span><span>শ্রেণি/ব্যাচ: ____________</span><span>তারিখ: ____________</span><span>প্রাপ্ত নম্বর: ______</span></div>${WSCOPE?`<div class="wsScope">বাব: ${WSCOPE}</div>`:""}<div class="wsBy">শরীফুল ইসলাম সজীব · Arabic Verb Lab</div></div>`;
+  const html=hdr+Q.join("")+(key&&A.length?`<div class="wsKey"><h2>✅ উত্তরপত্র</h2>${A.join("")}</div>`:"");
   let el=$("ws");if(!el){el=document.createElement("div");el.id="ws";document.body.appendChild(el)}
   el.innerHTML=`<div class="wsBar"><button class="btn gold" id="wsPr">🖨️ প্রিন্ট / PDF</button><button class="btn" id="wsDl">⬇️ HTML ডাউনলোড</button><button class="btn ghost" id="wsNew">🔁 নতুন প্রশ্ন</button><button class="btn ghost" id="wsCl">✖ বন্ধ</button><span class="mini">প্রিন্ট উইন্ডো না খুললে HTML ডাউনলোড করে ব্রাউজারে খুলে Ctrl+P চাপুন।</span></div><div class="wsPage">${html}</div>`;
   $("wsCl").onclick=()=>el.remove();$("wsNew").onclick=()=>wsBuild(L,parts,N,title,key);
@@ -4378,7 +4398,7 @@ function offlineDl(){
 function setLast(v){try{localStorage.setItem("vlablast",JSON.stringify({p:v.p,b:bab,c:COURSE,t:Date.now()}))}catch(e){}}
 function lastCard(){let L=null;try{L=JSON.parse(localStorage.getItem("vlablast")||"null")}catch(e){}if(!L||L.c!==COURSE)return "";
   const v=VERBS.find(x=>x.p===L.p);if(!v)return "";const b=L.b;
-  const nm=b===95?"🔁 আজকের রিভিশন":b===96?"⭐ প্রিয় তালিকা":b===98?"📕 ভুলের খাতা":b>=20000?"📙 "+LSN(b):b>=9000?"📒 "+LSN(b):b>=1000?"📗 "+LSN(b):isT(b)?VT[tOf(b)].bn+(tbOf(b)?" · "+BABS[tbOf(b)].bn:""):b>20?"🎲 সব বাব":BABS[b]?BABS[b].bn:"";
+  const nm=b===95?"🔁 আজকের রিভিশন":b===96?"⭐ প্রিয় তালিকা":b===98?"📕 ভুলের খাতা":b>=20000?"📙 "+LSN(b):b>=9000?"📒 "+LSN(b):b>=1000?"📗 "+LSN(b):isT(b)?VT[tOf(b)].bn+(tbOf(b)?" · "+BABS[tbOf(b)].bn:""):b===94?"✅ বাছাই করা বাব":b>20?"🎲 সব বাব":BABS[b]?BABS[b].bn:"";
   return `<button class="lastc" id="lastC"><span class="pl">▶</span><div><small>শেষ যেখানে ছিলাম — চালিয়ে যান</small><b>${nm}</b></div><span class="ar lv">${v.p}</span></button>`}
 document.addEventListener("click",e=>{const c=e.target.closest&&e.target.closest("#lastC");if(!c)return;let L=null;try{L=JSON.parse(localStorage.getItem("vlablast"))}catch(x){}if(!L)return;
   sfx("pop");const vi=VERBS.findIndex(x=>x.p===L.p);let b=L.b;try{openBab(b)}catch(x){const vv=VERBS[vi];b=vv.b;openBab(b)}
@@ -4686,7 +4706,7 @@ const queue=new Set();let scheduled=false;const obs=new MutationObserver(ms=>{fo
 .verb-detail #babHead,.verb-detail #panel .strip,.verb-detail #panel #prev,.verb-detail #panel #next,.verb-detail #panel #ordBtn,.verb-detail #panel .bar{display:none!important}
 .vdsection{margin:10px 0;border:1px solid var(--cl);border-radius:12px;padding:12px}.vdsection summary{cursor:pointer;font-weight:700;color:var(--c);overflow-wrap:anywhere}.vdsection[open] summary{margin-bottom:10px}.vdintro{background:var(--cl);border-radius:18px;padding:18px;text-align:center;display:grid;gap:7px;overflow-wrap:anywhere}.vdintro .ar{font-size:34px;line-height:1.65;color:var(--c)}.vdintro small{font-size:14px}.vdactions,.training-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.vdactions button{white-space:normal;min-width:0}.training-scope{display:grid;gap:8px;padding:12px;border:1px solid var(--cl);border-radius:12px}.training-scope select{max-width:100%;padding:12px;font:inherit}.verb-detail #tabs{display:flex;flex-wrap:wrap;gap:6px}.verb-detail #tabs .tab{flex:1;white-space:normal}.verb-detail .lc>div{min-width:0}.verb-detail .pic img{max-width:100%}
 </style><script id="context-training">
-document.addEventListener('click',e=>{const b=e.target.closest('[data-training]');if(!b)return;const k=b.dataset.training,scope=+document.getElementById('trainingScope').value;openBab(scope,'training');tab=k; if(k==='oral')ov=null;renderTabs();render();scrollTo(0,0)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-training]');if(!b)return;const k=b.dataset.training,scope=+document.getElementById('trainingScope').value;if(scope===94&&!cbSel().length){toast('আগে অন্তত একটি বাব বাছাই করুন');document.getElementById('tsCB').hidden=false;return}openBab(scope,'training');tab=k; if(k==='oral')ov=null;renderTabs();render();scrollTo(0,0)});
 </script>
 <script id="pwa-registration">if ('serviceWorker' in navigator && window.isSecureContext) { window.addEventListener('load', function(){navigator.serviceWorker.register('./sw.js').catch(function(e){console.warn('Offline setup:',e)});}); }</script>
 <style id="nav-dock-v2">
@@ -5281,5 +5301,22 @@ new MutationObserver(fixLg).observe(document.body,{childList:true,subtree:true})
 })();
 </script>
 
+<style id="v25">
+.cbBox{margin:10px 0 4px;padding:12px;border-radius:16px;background:#f4f8f6;border:1.5px dashed #9cc3b6}
+.cbT{font-weight:700;font-size:.92rem;margin-bottom:8px;color:#2E6B5E}
+.cbC{display:flex;flex-wrap:wrap;gap:7px}
+.cbB{border:1.5px solid #cfe0da!important;background:#fff!important;color:#24443c!important;font-size:.9rem!important;padding:6px 11px!important}
+.cbB .ar{font-size:1.1em;margin-inline-end:3px}
+.cbB.on{background:#2E6B5E!important;color:#fff!important;border-color:#2E6B5E!important}
+.cbB.on::before{content:"✓ "}
+.cbF{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:9px}
+.cbF .chip{font-size:.82rem!important;padding:4px 10px!important}
+.cbN{font-size:.85rem;font-weight:700;color:#8a6a1c}
+.wsSep{display:block;margin:10px 0 4px;font-weight:700;color:#2E6B5E;font-size:.92rem}
+.wsScope{font-weight:700;margin-top:4px}
+.wsBh{margin:14px 0 6px;font-size:1.02rem;color:#2E6B5E}
+.wsRef .wsT td{padding:4px 6px}.wsRef .wsT td.ar{font-size:1.05em}
+@media print{.wsRef h4{break-after:avoid}.wsRef table{break-inside:auto}.wsRef tr{break-inside:avoid}}
+</style>
 </body>
 </html>
