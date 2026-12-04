@@ -5770,5 +5770,36 @@ try{inject2()}catch(e){}
 new MutationObserver(()=>{const a=document.querySelector("#cbSheet .acts");if(a&&!a.querySelector("[data-mtopen]")){const b=document.createElement("button");b.type="button";b.className="mt";b.dataset.mtopen="c";b.innerHTML="<i>📝</i> মক টেস্ট দিন (১০–১০০ প্রশ্ন)";if(!cbSel().length)b.disabled=true;a.appendChild(b)}}).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<style id="v29">
+#vload:not(.on),#vload:not(.on) *{animation-play-state:paused!important}
+body.bdhide>header,body.bdhide>.wrap,body.bdhide>#bnav,body.bdhide>#fx{display:none!important}
+</style>
+<script id="v29">
+(function(){
+ let Y=0,unT=null;
+ // সার্চ-ইনডেক্সের পটভূমির কাজ: শিশু অংশ খোলা থাকলে থামবে, বন্ধ হলে আবার চলবে
+ const idle=window.requestIdleCallback||(f=>setTimeout(f,300));
+ function pauseIdx(){try{if(!SIDX){SIDX={__p:1,length:0,forEach(){},filter(){return[]},map(){return[]}}}}catch(e){}}
+ function resumeIdx(){try{if(SIDX&&SIDX.__p){SIDX=null;const step=()=>{if(SIDX)return;if(document.body.classList.contains("bdopen")){pauseIdx();return}const t=performance.now();let n=0;
+   while(uxPartial.length<ALLV.length&&n++<12&&performance.now()-t<8)uxPartial.push(uxIndexEntry(ALLV[uxPartial.length]));
+   if(uxPartial.length>=ALLV.length){SIDX=uxPartial;return}setTimeout(()=>idle(step),60)};setTimeout(()=>idle(step),1500)}}catch(e){}}
+ const _bs=buildSIdx;buildSIdx=function(){if(SIDX&&SIDX.__p)SIDX=null;return _bs()};
+ const _o=openBidaya,_c=closeBidaya;
+ openBidaya=function(ch,card){clearTimeout(unT);
+   const f0=document.getElementById("bdfr");
+   if(f0&&f0._unloaded){f0._unloaded=0;f0._ready=0;try{loaderShow("ছবি দেখে আরবি শিখি — খোলা হচ্ছে…",true)}catch(e){}
+     if(window.BIDAYA_HTML)f0.srcdoc=window.BIDAYA_HTML;else f0.src="bidaya/index.html"}
+   const wasOpen=document.body.classList.contains("bdopen");
+   if(!wasOpen){Y=window.scrollY;pauseIdx()}
+   const r=_o.apply(this,arguments);
+   if(!wasOpen)requestAnimationFrame(()=>{if(document.body.classList.contains("bdopen"))document.body.classList.add("bdhide")});
+   return r};
+ closeBidaya=function(){const was=document.body.classList.contains("bdopen");const r=_c.apply(this,arguments);
+   if(was&&!document.body.classList.contains("bdopen")){document.body.classList.remove("bdhide");resumeIdx();requestAnimationFrame(()=>scrollTo(0,Y));
+     clearTimeout(unT);unT=setTimeout(()=>{const o=document.getElementById("bdov"),f=document.getElementById("bdfr");if(!f||!o||!o.hidden)return;
+       try{f.contentWindow.speechSynthesis&&f.contentWindow.speechSynthesis.cancel()}catch(e){}f._unloaded=1;f.removeAttribute("srcdoc");f.src="about:blank"},90000)}
+   return r};
+})();
+</script>
 </body>
 </html>

@@ -287,6 +287,32 @@ body{font-family:"Baloo 2","Hind Siliguri","VLBn",system-ui,sans-serif}
 .bnx{font-family:"Hind Siliguri","VLBn",sans-serif}
 html.embed header{padding-top:8px;padding-bottom:8px}
 </style>
+<style id="perf-v1">
+/* দ্রুততার জন্য: ভারী ইফেক্ট বন্ধ */
+body{background-attachment:scroll!important}
+#bg span{filter:none!important;will-change:transform}
+#bg span:nth-child(n+7){display:none!important}
+*,*:before,*:after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+header .tabs{background:rgba(255,255,255,.98)!important}
+.panel{background:rgba(35,20,80,.62)!important}
+.kbadge{background:rgba(35,20,80,.72)!important}
+.h-pics img{animation:none!important}
+.pic img{will-change:transform}
+html.lite #bg{display:none!important}
+html.lite *,html.lite *:before,html.lite *:after{animation-iteration-count:1!important}
+html.lite .pic img{filter:none!important;will-change:auto}
+html.lite .h-pics{display:none!important}
+</style>
+<script id="perf-v1-js">
+(function(){try{var n=navigator,low=(n.deviceMemory&&n.deviceMemory<=4)||(n.hardwareConcurrency&&n.hardwareConcurrency<=4)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+ var pref=null;try{pref=localStorage.getItem("vlablite")}catch(e){}
+ if(pref==="1"||(pref!=="0"&&low))document.documentElement.classList.add("lite");}catch(e){}
+ // ছবি দেরিতে লোড — স্ক্রলে যখন দরকার তখন
+ function lz(r){(r.querySelectorAll?r.querySelectorAll("img:not([loading])"):[]).forEach(function(i){i.loading="lazy";i.decoding="async"})}
+ try{new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(x){if(x.nodeType===1){if(x.tagName==="IMG"&&!x.loading){x.loading="lazy";x.decoding="async"}else lz(x)}})})}).observe(document.documentElement,{childList:true,subtree:true})}catch(e){}
+ document.addEventListener("DOMContentLoaded",function(){lz(document)});
+})();
+</script>
 </head>
 <body>
 <div class="bg" id="bg"></div>
