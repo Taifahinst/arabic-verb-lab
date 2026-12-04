@@ -5831,5 +5831,21 @@ body.bdhide>header,body.bdhide>.wrap,body.bdhide>#bnav,body.bdhide>#fx{display:n
  window.__avlBusy=()=>performance.now()-busyT<2500;
 })();
 </script>
+<script id="v32">
+(function(){
+ // ছবি দেখে আরবি শিখি: মূল অ্যাপের ভেতরে না খুলে আলাদা হালকা পাতায় খোলে — মূল অ্যাপ মেমরি থেকে সরে যায়, তাই দ্রুত চলে
+ const _ob=openBidaya;
+ openBidaya=function(ch,card){
+   if(window.BIDAYA_HTML)return _ob.apply(this,arguments);   // একক-ফাইল অফলাইন সংস্করণ: আগের মতো
+   try{sessionStorage.setItem("avlFromApp","1");sessionStorage.setItem("avlY",String(window.scrollY||0))}catch(e){}
+   try{loaderShow("ছবি দেখে আরবি শিখি — খোলা হচ্ছে…",true)}catch(e){}
+   let u="bidaya/index.html?from=app";if(ch!=null&&ch!=="")u+="&ch="+encodeURIComponent(ch);if(card!=null&&!isNaN(card))u+="&card="+card;
+   setTimeout(()=>{location.href=u},30)};
+ // ফিরে এলে আগের জায়গায়
+ function restore(){try{const y=sessionStorage.getItem("avlY");if(y!=null){sessionStorage.removeItem("avlY");[60,500,1200].forEach(t=>setTimeout(()=>{if(Math.abs(scrollY-(+y))>40)scrollTo(0,+y)},t))}}catch(e){}try{loaderHide()}catch(e){}}
+ addEventListener("pageshow",e=>{if(e.persisted)restore()});
+ if(document.readyState==="complete")restore();else addEventListener("load",()=>setTimeout(restore,200));
+})();
+</script>
 </body>
 </html>
