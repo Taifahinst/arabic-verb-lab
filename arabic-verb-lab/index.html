@@ -4654,7 +4654,7 @@ function installGuide(){let el=$("instM");if(!el){el=document.createElement("div
 
   /* ---------- prebuild search index when idle ---------- */
   const idle=window.requestIdleCallback||(f=>setTimeout(f,1500));
-  function batch(deadline){if(SIDX)return;try{const start=performance.now();let n=0;while(uxPartial.length<ALLV.length&&n++<12&&performance.now()-start<9){uxPartial.push(uxIndexEntry(ALLV[uxPartial.length]))}if(uxPartial.length===ALLV.length){SIDX=uxPartial;return}setTimeout(()=>idle(batch),35)}catch(e){}}setTimeout(()=>idle(batch),1000);
+  function batch(deadline){if(SIDX)return;if(window.__avlBusy&&__avlBusy()){setTimeout(()=>idle(batch),900);return}try{const start=performance.now();let n=0;while(uxPartial.length<ALLV.length&&n++<12&&performance.now()-start<9){uxPartial.push(uxIndexEntry(ALLV[uxPartial.length]))}if(uxPartial.length===ALLV.length){SIDX=uxPartial;return}setTimeout(()=>idle(batch),60)}catch(e){}}setTimeout(()=>idle(batch),12000);
 })();
 
 (function(){const I=$("srIn"),R=$("srRes");function run(reset){if(reset)SRLIMIT=30;doSearch(I.value);if(reset)R.scrollTop=0;}document.querySelectorAll("[data-srf]").forEach(b=>b.addEventListener("click",()=>{SRFILTER=b.dataset.srf;document.querySelectorAll("[data-srf]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));run(true)}));R.addEventListener("click",e=>{const b=e.target.closest("[data-srq],#srMore");if(!b)return;if(b.id==="srMore"){const y=R.scrollTop;SRLIMIT+=30;run(false);R.scrollTop=y;}else{I.value=b.dataset.srq;run(true);I.blur();}});I.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();run(true);I.blur();}});})();
@@ -4708,7 +4708,7 @@ const queue=new Set();let scheduled=false;const obs=new MutationObserver(ms=>{fo
 </style><script id="context-training">
 document.addEventListener('click',e=>{const b=e.target.closest('[data-training]');if(!b)return;const k=b.dataset.training,scope=+document.getElementById('trainingScope').value;if(scope===94&&!cbSel().length){toast('আগে অন্তত একটি বাব বাছাই করুন');document.getElementById('tsCB').hidden=false;return}openBab(scope,'training');tab=k; if(k==='oral')ov=null;renderTabs();render();scrollTo(0,0)});
 </script>
-<script id="pwa-registration">if ('serviceWorker' in navigator && window.isSecureContext) { window.addEventListener('load', function(){navigator.serviceWorker.register('./sw.js').catch(function(e){console.warn('Offline setup:',e)});}); }</script>
+<script id="pwa-registration">if ('serviceWorker' in navigator && window.isSecureContext) { window.addEventListener('load', function(){navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(function(e){console.warn('Offline setup:',e)});}); }</script>
 <style id="nav-dock-v2">
 /* ভাসমান নিচের মেন্যুবার — গোল কোণা, স্লাইডিং হাইলাইট, কোর্সের রঙে */
 @media screen{
@@ -5780,7 +5780,7 @@ function inject2(){
 Object.defineProperty(window,"MTst",{get:()=>MT});const _rh2=renderHome;renderHome=function(){const r=_rh2.apply(this,arguments);try{inject2()}catch(e){console.warn(e)}return r};
 try{inject2()}catch(e){}
 // add to «আমার বাব» sheet
-new MutationObserver(()=>{const a=document.querySelector("#cbSheet .acts");if(a&&!a.querySelector("[data-mtopen]")){const b=document.createElement("button");b.type="button";b.className="mt";b.dataset.mtopen="c";b.innerHTML="<i>📝</i> মক টেস্ট দিন (১০–১০০ প্রশ্ন)";if(!cbSel().length)b.disabled=true;a.appendChild(b)}}).observe(document.body,{childList:true,subtree:true});
+const _mtAdd=(()=>{const a=document.querySelector("#cbSheet .acts");if(a&&!a.querySelector("[data-mtopen]")){const b=document.createElement("button");b.type="button";b.className="mt";b.dataset.mtopen="c";b.innerHTML="<i>📝</i> মক টেস্ট দিন (১০–১০০ প্রশ্ন)";if(!cbSel().length)b.disabled=true;a.appendChild(b)}});const _ocb=openCB;openCB=function(){const r=_ocb.apply(this,arguments);try{const sh=$("cbSheet");if(sh&&!sh._mo){sh._mo=1;new MutationObserver(_mtAdd).observe(sh,{childList:true})}_mtAdd()}catch(e){}return r}
 })();
 </script>
 <style id="v29">
@@ -5793,7 +5793,7 @@ body.bdhide>header,body.bdhide>.wrap,body.bdhide>#bnav,body.bdhide>#fx{display:n
  // সার্চ-ইনডেক্সের পটভূমির কাজ: শিশু অংশ খোলা থাকলে থামবে, বন্ধ হলে আবার চলবে
  const idle=window.requestIdleCallback||(f=>setTimeout(f,300));
  function pauseIdx(){try{if(!SIDX){SIDX={__p:1,length:0,forEach(){},filter(){return[]},map(){return[]}}}}catch(e){}}
- function resumeIdx(){try{if(SIDX&&SIDX.__p){SIDX=null;const step=()=>{if(SIDX)return;if(document.body.classList.contains("bdopen")){pauseIdx();return}const t=performance.now();let n=0;
+ function resumeIdx(){try{if(SIDX&&SIDX.__p){SIDX=null;const step=()=>{if(SIDX)return;if(window.__avlBusy&&__avlBusy()){setTimeout(()=>idle(step),900);return}if(document.body.classList.contains("bdopen")){pauseIdx();return}const t=performance.now();let n=0;
    while(uxPartial.length<ALLV.length&&n++<12&&performance.now()-t<8)uxPartial.push(uxIndexEntry(ALLV[uxPartial.length]));
    if(uxPartial.length>=ALLV.length){SIDX=uxPartial;return}setTimeout(()=>idle(step),60)};setTimeout(()=>idle(step),1500)}}catch(e){}}
  const _bs=buildSIdx;buildSIdx=function(){if(SIDX&&SIDX.__p)SIDX=null;return _bs()};
@@ -5812,6 +5812,23 @@ body.bdhide>header,body.bdhide>.wrap,body.bdhide>#bnav,body.bdhide>#fx{display:n
      clearTimeout(unT);unT=setTimeout(()=>{const o=document.getElementById("bdov"),f=document.getElementById("bdfr");if(!f||!o||!o.hidden)return;
        try{f.contentWindow.speechSynthesis&&f.contentWindow.speechSynthesis.cancel()}catch(e){}f._unloaded=1;f.removeAttribute("srcdoc");f.src="about:blank"},90000)}
    return r};
+})();
+</script>
+<script id="v31">
+(function(){
+ // ১) নতুন সংস্করণ এলে ছোট ব্যানার — চাপলে চালু হয় (অ্যাপ খোলা আটকে থাকে না)
+ if('serviceWorker' in navigator){navigator.serviceWorker.addEventListener('message',e=>{if(!e.data||e.data.type!=='avl-update'||document.getElementById('updBar'))return;
+   const b=document.createElement('div');b.id='updBar';b.innerHTML='🔄 নতুন আপডেট এসেছে <button type="button">এখনই চালু করুন</button><button type="button" class="x" aria-label="পরে">✕</button>';
+   b.style.cssText='position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom));z-index:99999;background:#1f4d43;color:#fff;border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px';
+   b.querySelectorAll('button').forEach(x=>x.style.cssText='border:0;border-radius:999px;padding:7px 12px;font:inherit;font-weight:700;cursor:pointer;background:#C8A24A;color:#1b1b1b');
+   b.querySelector('.x').style.cssText='border:0;background:transparent;color:#fff;font-size:16px;margin-inline-start:auto;cursor:pointer';
+   b.children[0].onclick=()=>location.reload();b.querySelector('.x').onclick=()=>b.remove();document.body.appendChild(b)});
+  // অলস সময়ে বাকি ছবি অফলাইনের জন্য একটু একটু করে জমা
+  let w=0;const warm=()=>{if(w++>20)return;navigator.serviceWorker.ready.then(r=>{r.active&&r.active.postMessage({type:'avl-warm'})}).catch(()=>{});setTimeout(()=>(window.requestIdleCallback||setTimeout)(warm),45000)};
+  setTimeout(warm,30000)}
+ // ২) সার্চ-ইনডেক্সের পটভূমির কাজ: ব্যবহারকারী চাপ/স্ক্রল করলে কয়েক সেকেন্ড থেমে থাকে
+ let busyT=0;const busy=()=>{busyT=performance.now()};['pointerdown','touchstart','scroll','keydown','wheel'].forEach(ev=>addEventListener(ev,busy,{passive:true,capture:true}));
+ window.__avlBusy=()=>performance.now()-busyT<2500;
 })();
 </script>
 </body>
